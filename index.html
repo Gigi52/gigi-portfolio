@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#2f2f37">
+<title>Gigi Beridze — Visual Portfolio</title>
+<script src="https://elfsightcdn.com/platform.js" async></script>
+<style>
+:root{
+  --bg:#2f2f37;
+  --panel:#383842;
+  --card:#34343d;
+  --text:#ffffff;
+  --muted:#a6a6b0;
+  --line:#454550;
+  --accent:#4283a4;
+  --warm:#ffffb3;
+}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,Arial,sans-serif;overflow-x:hidden}a{color:inherit;text-decoration:none}button{font:inherit}
+
+/* Fullscreen page loader */
+.page-loader{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;background:var(--bg);transition:opacity .45s ease,visibility .45s ease}
+.page-loader.is-hidden{opacity:0;visibility:hidden;pointer-events:none}
+
+/*
+From Uiverse.io by PriyanshuGupta28 - https://uiverse.io/PriyanshuGupta28/calm-earwig-94
+MIT License, Copyright (c) PriyanshuGupta28 (Priyanshu Gupta)
+*/
+.gb-spinner{position:relative;width:9px;height:9px;transform:scale(2.4)}
+.gb-spinner div{position:absolute;width:50%;height:150%;background:var(--warm);border-radius:1px;transform:rotate(calc(var(--rotation) * 1deg)) translate(0, calc(var(--translation) * 1%));animation:gb-spinner-fzua35 1s calc(var(--delay) * 1s) infinite ease}
+.gb-spinner div:nth-child(1){--delay:.1;--rotation:36;--translation:150}.gb-spinner div:nth-child(2){--delay:.2;--rotation:72;--translation:150}.gb-spinner div:nth-child(3){--delay:.3;--rotation:108;--translation:150}.gb-spinner div:nth-child(4){--delay:.4;--rotation:144;--translation:150}.gb-spinner div:nth-child(5){--delay:.5;--rotation:180;--translation:150}.gb-spinner div:nth-child(6){--delay:.6;--rotation:216;--translation:150}.gb-spinner div:nth-child(7){--delay:.7;--rotation:252;--translation:150}.gb-spinner div:nth-child(8){--delay:.8;--rotation:288;--translation:150}.gb-spinner div:nth-child(9){--delay:.9;--rotation:324;--translation:150}.gb-spinner div:nth-child(10){--delay:1;--rotation:360;--translation:150}
+@keyframes gb-spinner-fzua35{0%,10%,20%,30%,50%,60%,70%,80%,90%,100%{transform:rotate(calc(var(--rotation) * 1deg)) translate(0, calc(var(--translation) * 1%))}50%{transform:rotate(calc(var(--rotation) * 1deg)) translate(0, calc(var(--translation) * 1.5%))}}
+
+/*
+From Uiverse.io by MuhammadHasann - https://uiverse.io/MuhammadHasann/nasty-moth-15
+MIT License, Copyright (c) MuhammadHasann (Muhammad Hasan)
+*/
+.lang-toggle-cont{--primary:#4283a4;--light:#ffffb3;--dark:#24242b;--gray:#3d3d47;--second:transparent;--knob:26px;--gap:3px;position:relative;z-index:10;display:inline-flex;align-items:center;gap:7px;flex-shrink:0}
+.lang-code{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:700;user-select:none;transition:color .25s ease}
+.lang-code.is-active{color:var(--warm)}
+.lang-toggle-cont .lang-toggle-input{display:none}
+.lang-toggle-cont .lang-toggle-label{cursor:pointer;position:relative;display:inline-block;padding:3px;width:calc(var(--knob) * 2 + var(--gap) * 2);height:var(--knob);background-color:var(--dark);border:1px solid #5c5c69;border-bottom:0;border-radius:9999px;box-sizing:content-box;transition:all .3s ease-in-out}
+.lang-toggle-label::before{content:"";position:absolute;z-index:-10;top:50%;left:50%;transform:translate(-50%,-50%);width:calc(100% + 8px);height:calc(100% + 8px);background-color:var(--gray);border:1px solid var(--line);border-bottom:0;border-radius:9999px;transition:all .3s ease-in-out}
+.lang-toggle-label::after{content:"";position:absolute;z-index:-10;top:50%;left:50%;transform:translate(-50%,-50%);width:100%;height:100%;background-image:radial-gradient(circle at 50% -100%,rgba(66,131,164,.6) 0%,rgba(47,47,55,1) 80%);border-radius:9999px;opacity:.8}
+.lang-toggle-cont .lang-toggle-label .lang-cont-icon{position:relative;display:flex;justify-content:center;align-items:center;width:var(--knob);height:var(--knob);background-image:radial-gradient(circle at 50% 0%,#565663 0%,var(--gray) 100%);border:1px solid #8c8c8c;border-bottom:0;border-radius:9999px;box-shadow:inset 0 -.12rem .12rem var(--primary),inset 0 0 .35rem .45rem var(--second);overflow:clip;transition:transform .3s ease-in-out,border-color .3s ease-in-out,background-image .3s ease-in-out}
+.lang-cont-icon .lang-sparkle{position:absolute;top:50%;left:50%;display:block;width:2px;aspect-ratio:1;background-color:var(--light);border-radius:50%;transform-origin:50% 50%;rotate:calc(1deg * var(--deg));transform:translate(-50%,-50%);animation:lang-sparkle calc(100s / var(--duration)) linear calc(0s / var(--duration)) infinite;opacity:.8}
+@keyframes lang-sparkle{to{width:1px;transform:translate(1600%,-50%)}}
+.lang-flag{position:relative;z-index:2;width:16px;height:16px;border-radius:50%;overflow:hidden;box-shadow:0 0 0 1px rgba(255,255,255,.35);display:flex;align-items:center;justify-content:center}
+.lang-flag svg{width:100%;height:100%;display:block}
+.lang-flag-en{display:none}
+.lang-toggle-cont:has(.lang-toggle-input:checked) .lang-toggle-label{background-color:#262c33;border:1px solid var(--accent);border-bottom:0}
+.lang-toggle-cont:has(.lang-toggle-input:checked) .lang-toggle-label::before{box-shadow:0 .6rem 1.4rem -1rem rgba(66,131,164,.75)}
+.lang-toggle-cont:has(.lang-toggle-input:checked) .lang-toggle-label .lang-cont-icon{overflow:visible;background-image:radial-gradient(circle at 50% 0%,#5aa2c4 0%,var(--primary) 100%);border:1px solid var(--warm);border-bottom:0;transform:translateX(calc(var(--knob) + var(--gap) * 2))}
+.lang-toggle-cont:has(.lang-toggle-input:checked) .lang-flag-ka{display:none}
+.lang-toggle-cont:has(.lang-toggle-input:checked) .lang-flag-en{display:flex}
+.lang-toggle-cont:has(.lang-toggle-input:checked) .lang-toggle-label .lang-cont-icon .lang-sparkle{z-index:-1;background-color:var(--warm);animation:lang-sparkle-checked calc(100s / var(--duration)) linear calc(10s / var(--duration)) infinite}
+@keyframes lang-sparkle-checked{to{width:1.5px;transform:translate(2600%,-50%)}}
+
+/*
+From Uiverse.io by dexter-st - https://uiverse.io/dexter-st/little-emu-23
+MIT License, Copyright (c) dexter-st, dexter-st — Black-to-Red REC invert
+*/
+.scroll-rec-wrapper{--width:176px;--height:54px;--padding:6px;--border-radius:27px;--dot-size:11px;--rec-red:#c81414;--rec-red-bright:#ff4d4d;--rec-black:#1a1a1f;--rec-black-deep:#0e0e12;--animation-duration:1.2s;position:relative;display:inline-flex;align-items:center;justify-content:center;width:var(--width);height:var(--height);border-radius:var(--border-radius);border:2px solid var(--rec-red);flex-shrink:0;background-color:var(--rec-black-deep);box-shadow:0 0 0 2px var(--rec-black),0 0 14px rgba(200,20,20,.28),2px 2px 6px rgba(0,0,0,.55) inset;transition:background-color .28s ease,border-color .28s ease,box-shadow .28s ease;perspective:150px;perspective-origin:center;user-select:none;z-index:1}
+.scroll-rec-btn{display:flex;align-items:center;justify-content:flex-start;gap:.25em;text-align:left;padding:0 var(--height) 0 calc(var(--padding) * 3.2);width:calc(100% - 2 * var(--padding));height:calc(100% - 2 * var(--padding));border-radius:calc(var(--border-radius) - var(--padding));border:1.5px solid var(--rec-red);cursor:pointer;background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(0,0,0,.35)),radial-gradient(circle at 35% 30%,#2d2d36,var(--rec-black) 78%);box-shadow:inset 0 0 0 1px rgba(200,20,20,.45),0 6px 16px rgba(0,0,0,.45);transition:transform .25s cubic-bezier(.25,1.5,.5,2.2),box-shadow .25s ease,background .28s ease,border-color .28s ease,filter .28s ease;will-change:transform,filter;z-index:2}
+.scroll-rec-txt{display:inline-block;font-size:12px;font-weight:700;font-family:"Montserrat","Manrope",Inter,sans-serif;letter-spacing:.6px;white-space:nowrap;color:#ffffff}
+.scroll-rec-dot{position:absolute;top:calc(50% - var(--dot-size) / 2);right:calc(var(--height) / 2 - var(--padding) / 2);width:var(--dot-size);aspect-ratio:1/1;border-radius:50%;background-color:var(--rec-red-bright);border:1px solid #ffffff;box-sizing:border-box;box-shadow:0 0 10px rgba(255,77,77,.9);pointer-events:none;transition:background-color .25s ease,box-shadow .25s ease,border-color .25s ease;z-index:3}
+.scroll-rec-dot::before{content:"";position:absolute;top:calc(var(--padding) / -2);left:calc(var(--padding) / -2);width:calc(100% + var(--padding));height:calc(100% + var(--padding));border-radius:inherit;background-color:rgba(200,20,20,.25);mask-image:radial-gradient(circle at 50% 60%,transparent 50%,black)}
+.scroll-rec-dot::after{content:"";position:absolute;top:calc(var(--padding) / -2);left:calc(var(--padding) / -2);width:calc(100% + var(--padding));height:calc(100% + var(--padding));border-radius:inherit;background-color:transparent;box-shadow:0 0 16px 4px rgba(255,77,77,.85);opacity:0}
+@keyframes scroll-rec-bg-anim{0%,100%{background-color:var(--rec-red-bright)}50%{background-color:#ffffff}}
+@keyframes scroll-rec-opacity-anim{0%,100%{opacity:.25}50%{opacity:1}}
+.scroll-rec-wrapper:has(.scroll-rec-btn:hover),.scroll-rec-wrapper:has(.scroll-rec-btn:focus-visible){border-color:var(--rec-black-deep);background-color:var(--rec-black-deep);box-shadow:0 0 0 2px var(--rec-black),0 10px 24px rgba(200,20,20,.45)}
+.scroll-rec-btn:hover,.scroll-rec-btn:focus-visible{border-color:var(--rec-black-deep);background:linear-gradient(180deg,rgba(255,110,110,.24),rgba(90,6,6,.25)),radial-gradient(circle at 35% 30%,#e62e2e,var(--rec-red) 78%);box-shadow:inset 0 0 0 1.5px var(--rec-black-deep),0 8px 20px rgba(200,20,20,.45);filter:drop-shadow(0 6px 14px rgba(0,0,0,.45));transform:translate3d(0,0,3px)}
+.scroll-rec-btn:hover .scroll-rec-pulse.scroll-rec-dot,.scroll-rec-btn:focus-visible .scroll-rec-pulse.scroll-rec-dot{animation:none;background-color:#ffffff;border-color:var(--rec-black-deep);box-shadow:0 0 12px rgba(255,255,255,.95)}
+.scroll-rec-btn:hover .scroll-rec-pulse.scroll-rec-dot::after,.scroll-rec-btn:focus-visible .scroll-rec-pulse.scroll-rec-dot::after{animation:none;opacity:1}
+.scroll-rec-btn:focus-visible{outline:2px dashed var(--rec-black-deep);outline-offset:var(--padding)}
+.scroll-rec-btn:focus .scroll-rec-pulse.scroll-rec-dot{transition:transform .2s ease-in;animation:scroll-rec-bg-anim var(--animation-duration) ease-in-out infinite}
+.scroll-rec-btn:focus .scroll-rec-pulse.scroll-rec-dot::after{animation:scroll-rec-opacity-anim var(--animation-duration) ease-in-out infinite}
+.scroll-rec-btn:active{transform:translate3d(0,0,-2px)}
+
+.nav{height:76px;padding:0 5vw;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);position:absolute;top:0;left:0;width:100%;z-index:5;background:rgba(47,47,55,.86);backdrop-filter:blur(12px)}.brand{font-size:15px;letter-spacing:.08em;font-weight:700;color:var(--text);white-space:nowrap}.navlinks{display:flex;align-items:center;gap:24px;font-size:11px;text-transform:uppercase;letter-spacing:.14em;color:#d6d6de}.navlinks a:hover,.textlink:hover{color:var(--warm)}
+.hero{min-height:92vh;padding:160px 5vw 70px;display:flex;flex-direction:column;justify-content:flex-end;position:relative;overflow:hidden;background:var(--bg) url('https://images.unsplash.com/photo-1485846234645-a62644f84728?auto=format&fit=crop&w=2200&q=85') center/cover}
+.hero-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;pointer-events:none}
+.hero-scrim{position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,rgba(47,47,55,.95) 0%,rgba(47,47,55,.76) 52%,rgba(47,47,55,.28) 100%),linear-gradient(0deg,var(--bg) 0%,transparent 52%)}
+.hero > :not(.hero-video):not(.hero-scrim){position:relative;z-index:2}
+.eyebrow{font-size:10px;letter-spacing:.23em;text-transform:uppercase;color:#2f2f37;background:var(--warm);display:inline-block;padding:6px 12px;width:fit-content;font-weight:700;margin-bottom:24px}.hero h1{font-size:clamp(54px,12vw,170px);line-height:.86;letter-spacing:-.08em;font-weight:500;margin:0;max-width:1100px;color:#ffffff}.hero-bottom{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-top:45px;max-width:1000px}.hero-bottom p{max-width:360px;color:#e0e0e6;font-size:14px;line-height:1.7;margin:0}
+section{padding:110px 5vw;background:var(--bg)}.section-head{display:flex;justify-content:space-between;align-items:end;margin-bottom:45px}.kicker{font-size:10px;letter-spacing:.2em;color:var(--warm);text-transform:uppercase;font-weight:700}.section-head h2{font-size:clamp(36px,6vw,76px);letter-spacing:-.06em;font-weight:500;margin:12px 0 0;color:var(--text)}.section-note{font-size:12px;color:var(--muted);max-width:230px;line-height:1.6}
+.filters{display:flex;gap:9px;flex-wrap:wrap;margin:0 0 28px}.filter{border:1px solid #595966;background:transparent;color:#d6d6de;border-radius:30px;padding:9px 15px;font-size:10px;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;transition:all .2s ease}.filter.active,.filter:hover{background:var(--accent);color:#ffffff;border-color:var(--accent)}
+.grid{display:grid;grid-template-columns:1.15fr .85fr;gap:18px}.work{position:relative;min-height:340px;background:var(--card);overflow:hidden;border:1px solid var(--line)}.work:nth-child(3n){grid-column:1/-1;min-height:460px}.work img{width:100%;height:100%;min-height:inherit;object-fit:cover;display:block;filter:brightness(.82);transition:transform .7s,filter .7s}.work:hover img{transform:scale(1.035);filter:brightness(1)}.work-info{position:absolute;left:24px;right:24px;bottom:22px;display:flex;justify-content:space-between;align-items:end;padding:12px 16px;background:rgba(47,47,55,.86);backdrop-filter:blur(8px);border:1px solid var(--line)}.work-title{font-size:clamp(20px,3vw,34px);letter-spacing:-.04em;color:#ffffff;font-weight:500}.work-type{font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:var(--warm);font-weight:700}
+
+/* Company highlight accordion cards with full first-row preview + fade-out */
+.company-card{grid-column:1/-1;min-height:0;background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden;transition:border-color .25s ease,box-shadow .25s ease}
+.company-card:nth-child(3n){min-height:0}
+.company-card:hover,.company-card.is-open{border-color:var(--warm);box-shadow:0 0 0 1px rgba(255,255,179,.22),0 14px 30px rgba(0,0,0,.28)}
+.company-toggle{width:100%;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:22px 26px;background:transparent;border:0;color:#ffffff;cursor:pointer;text-align:left}
+.company-toggle-left{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.company-name{font-size:clamp(20px,2.8vw,30px);font-weight:500;letter-spacing:-.04em;color:#ffffff}
+.company-pill{font-size:9px;letter-spacing:.16em;text-transform:uppercase;padding:5px 10px;border-radius:999px;background:rgba(255,255,179,.12);border:1px solid var(--warm);color:var(--warm);font-weight:700}
+.company-toggle-right{display:flex;align-items:center;gap:12px;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:700;flex-shrink:0}
+.company-arrow{width:28px;height:28px;border-radius:50%;border:1px solid var(--line);display:inline-flex;align-items:center;justify-content:center;color:var(--warm);transition:transform .3s ease,background .25s ease,color .25s ease}
+.company-card.is-open .company-arrow{transform:rotate(180deg);background:var(--warm);color:#2f2f37;border-color:var(--warm)}
+.company-panel{display:block;position:relative;max-height:680px;overflow:hidden;padding:0 24px 24px;border-top:1px solid var(--line);transition:max-height .6s ease}
+.company-panel::after{content:"";position:absolute;left:0;right:0;bottom:0;height:80px;background:linear-gradient(180deg, rgba(56,56,66,0) 0%, rgba(56,56,66,.82) 70%, var(--panel) 100%);pointer-events:none;transition:opacity .35s ease}
+.company-card.is-open .company-panel{max-height:3500px}
+.company-card.is-open .company-panel::after{opacity:0}
+
+/* Elfsight Instagram Feed color alignment for #2f2f37 dark theme */
+.company-panel .eapps-instagram-feed-header-user-info-username,
+.company-panel .eapps-instagram-feed-header-user-info-name,
+.company-panel .eapps-instagram-feed-header-user-info-bio,
+.company-panel .eapps-instagram-feed-header-user-info-stats-item-value,
+.company-panel [class*="Header"] [class*="username"],
+.company-panel [class*="Header"] [class*="name"],
+.company-panel [class*="Header"] [class*="bio"],
+.company-panel [class*="Header"] a,
+.company-panel [class*="Header"] span {
+  color: #ffffff !important;
+}
+.company-panel .eapps-instagram-feed-header-user-info-stats-item-label,
+.company-panel [class*="Header"] [class*="label"] {
+  color: var(--muted) !important;
+}
+
+.social{background:#282830;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}.social-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.social-card{background:var(--bg);border:1px solid var(--line);padding:24px;min-height:190px;display:flex;flex-direction:column;justify-content:space-between;transition:border .2s,transform .2s}.social-card:hover{border-color:var(--accent);transform:translateY(-2px)}.social-card .platform{font-size:10px;letter-spacing:.17em;text-transform:uppercase;color:var(--warm);font-weight:700}.social-card h3{font-size:25px;font-weight:500;letter-spacing:-.04em;margin:25px 0 8px;color:#ffffff}.social-card p{font-size:12px;color:var(--muted);line-height:1.6;margin:0}.social-card a{font-size:10px;text-transform:uppercase;letter-spacing:.14em;margin-top:24px;color:var(--accent);font-weight:700}
+
+.about-top{display:grid;grid-template-columns:1fr 1fr;gap:9vw;align-items:center}
+.about-visual{min-height:540px;border:1px solid var(--line);background:linear-gradient(0deg,rgba(47,47,55,.45),rgba(47,47,55,.08)),url('https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1200&q=85') center/cover}
+.about-copy h2{font-size:clamp(42px,6vw,76px);letter-spacing:-.07em;font-weight:500;line-height:.95;margin:15px 0 30px;color:#ffffff}
+.about-copy p{color:#c9c9d1;font-size:14px;line-height:1.9;max-width:480px}
+.tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:28px}
+.tags span{font-size:9px;text-transform:uppercase;letter-spacing:.1em;border:1px solid var(--accent);background:rgba(66,131,164,.16);padding:9px 12px;color:#ffffff;font-weight:600}
+
+/* Horizontal 1-Line Chronological Experience Track — Rounded cards */
+#experience{border-bottom:1px solid var(--line)}
+.journey{margin-top:0;padding-top:0;border-top:0}
+.journey-head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;margin-bottom:28px;flex-wrap:wrap}
+.journey-head h3{margin:6px 0 0;font-size:clamp(26px,3.6vw,42px);font-weight:500;letter-spacing:-.05em;color:#ffffff}
+.journey-hint{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.h-timeline-wrap{position:relative;overflow-x:auto;padding:24px 8px 28px;scrollbar-width:thin;scrollbar-color:var(--accent) #26262d}
+.h-timeline-wrap::-webkit-scrollbar{height:6px}
+.h-timeline-wrap::-webkit-scrollbar-track{background:#26262d}
+.h-timeline-wrap::-webkit-scrollbar-thumb{background:var(--accent);border-radius:999px}
+.h-timeline{position:relative;display:grid;grid-template-columns:repeat(12,minmax(235px,1fr));grid-template-rows:1fr auto 1fr;column-gap:16px;align-items:center;min-width:max-content;padding:12px 0}
+.h-timeline::before{content:"";position:absolute;left:0;right:0;top:50%;height:2px;transform:translateY(-50%);background:linear-gradient(90deg,var(--line) 0%,var(--accent) 55%,var(--warm) 100%);z-index:0}
+.h-node{position:relative;display:flex;flex-direction:column;align-items:center;z-index:1}
+.h-card{width:100%;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:15px 16px;transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease}
+.h-card:hover{border-color:var(--accent);transform:translateY(-3px);box-shadow:0 12px 26px rgba(0,0,0,.35)}
+.h-node.is-current .h-card{border-color:var(--warm);border-radius:18px;background:linear-gradient(160deg,#393d45 0%,#2d323a 100%);box-shadow:0 0 0 1px rgba(255,255,179,.22)}
+.h-year-row{grid-row:2;display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 0;position:relative}
+.h-dot{width:11px;height:11px;border-radius:50%;background:var(--bg);border:2px solid #8c8c8c;box-shadow:0 0 0 5px var(--bg);transition:all .25s ease}
+.h-node.is-current .h-dot{background:var(--warm);border-color:var(--warm);box-shadow:0 0 0 5px rgba(255,255,179,.18),0 0 14px rgba(255,255,179,.75)}
+.h-date{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--warm);font-weight:700;white-space:nowrap}
+.h-top-slot{grid-row:1;align-self:end;margin-bottom:10px}
+.h-bot-slot{grid-row:3;align-self:start;margin-top:10px}
+.h-card-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px}
+.cat-icon{width:24px;height:24px;border-radius:6px;display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--line);background:#26262e;color:#ffffff;flex-shrink:0}
+.cat-icon svg{width:13px;height:13px;display:block}
+.cat-icon--hotel{color:var(--warm);border-color:rgba(255,255,179,.35);background:rgba(255,255,179,.08)}
+.cat-icon--marketing{color:#7cc2e6;border-color:rgba(66,131,164,.55);background:rgba(66,131,164,.18)}
+.cat-icon--creative{color:#ffffff;border-color:#686875;background:#3e3e49}
+.cat-icon--dining{color:var(--warm);border-color:#6b6b54;background:rgba(255,255,179,.06)}
+.h-role{font-size:13px;font-weight:600;letter-spacing:-.02em;color:#ffffff;line-height:1.35}
+.h-org{font-size:11px;color:var(--muted);margin-top:4px;line-height:1.35}
+.h-badge{display:inline-block;font-size:8.5px;letter-spacing:.14em;text-transform:uppercase;padding:2px 7px;border:1px solid var(--warm);border-radius:999px;color:#2f2f37;background:var(--warm);font-weight:700}
+
+.current-strip{margin-top:26px;display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.current-box{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:16px 20px;border:1px solid var(--accent);border-radius:18px;background:linear-gradient(120deg,rgba(66,131,164,.22) 0%,var(--card) 70%)}
+.current-box-left{display:flex;align-items:center;gap:13px}
+.current-box-label{font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:var(--warm);font-weight:700}
+.current-box-role{font-size:14px;font-weight:600;color:#ffffff;margin-top:4px}
+.current-box-org{font-size:12px;color:var(--muted)}
+.live-pill{display:inline-flex;align-items:center;gap:7px;font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:#2f2f37;font-weight:700;white-space:nowrap;background:var(--warm);border-radius:999px;padding:6px 10px}
+.live-pill::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--accent)}
+
+.contact{padding-bottom:55px}.contact h2{font-size:clamp(50px,10vw,130px);letter-spacing:-.08em;line-height:.88;font-weight:500;margin:22px 0 45px;color:#ffffff}.contact-row{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);padding-top:24px}.email{font-size:clamp(17px,2.5vw,28px);color:var(--warm);font-weight:500}.footer{padding:22px 5vw;border-top:1px solid var(--line);background:#282830;display:flex;justify-content:space-between;color:var(--muted);font-size:9px;letter-spacing:.12em;text-transform:uppercase}
+
+/* Mobile Responsive Improvements */
+@media(max-width:700px){
+  .nav{height:64px;padding:0 16px}
+  .brand{font-size:13px;letter-spacing:.06em}
+  .navlinks{gap:10px;font-size:9.5px}
+  .navlinks a:nth-child(1),.navlinks a:nth-child(2){display:none}
+  .lang-toggle-cont{--knob:22px;gap:5px}
+  .lang-code{font-size:8px;letter-spacing:.06em}
+  .lang-flag{width:13px;height:13px}
+
+  section{padding:68px 18px}
+  .hero{min-height:82vh;padding:120px 18px 48px}
+  .hero-video{display:none}
+  .eyebrow{font-size:9px;letter-spacing:.16em;margin-bottom:18px}
+  .hero h1{font-size:clamp(46px,13vw,68px);line-height:.92}
+  .hero-bottom{display:block;margin-top:28px}
+  .hero-bottom p{font-size:13.5px;line-height:1.65}
+  .scroll-rec-wrapper{margin-top:24px;--width:162px;--height:48px}
+
+  .section-head{display:block;margin-bottom:28px}
+  .section-note{margin-top:12px;max-width:100%}
+  .filters{gap:7px;margin-bottom:20px}
+  .filter{padding:8px 12px;font-size:9.5px}
+
+  .grid{grid-template-columns:1fr;gap:14px}
+  .work:nth-child(3n){grid-column:auto;min-height:320px}
+  .work{min-height:280px}
+  .company-card,.company-card:nth-child(3n){grid-column:1/-1;min-height:0}
+  .company-toggle{padding:16px 14px;gap:10px}
+  .company-name{font-size:18px}
+  .company-cta{display:none}
+  .company-panel{padding:0 10px 14px;max-height:520px}
+
+  .social-grid{grid-template-columns:1fr}
+  .social-card{min-height:150px;padding:20px}
+
+  /* Vertical timeline layout on mobile */
+  .journey-hint{display:none}
+  .h-timeline-wrap{overflow-x:visible;padding:8px 0 12px}
+  .h-timeline{
+    display:flex;
+    flex-direction:column;
+    min-width:0;
+    width:100%;
+    gap:0;
+    padding:4px 0 4px 22px;
+    align-items:stretch;
+  }
+  .h-timeline::before{
+    left:6px;
+    right:auto;
+    top:0;
+    bottom:0;
+    width:2px;
+    height:auto;
+    transform:none;
+    background:linear-gradient(180deg,var(--line) 0%,var(--accent) 55%,var(--warm) 100%);
+  }
+  .h-year-row{
+    display:flex;
+    flex-direction:row;
+    align-items:center;
+    gap:10px;
+    padding:14px 0 6px;
+    justify-content:flex-start;
+  }
+  .h-year-row .h-dot{
+    position:absolute;
+    left:-21px;
+    width:10px;
+    height:10px;
+    box-shadow:0 0 0 4px var(--bg);
+  }
+  .h-node.is-current.h-year-row .h-dot{
+    box-shadow:0 0 0 4px rgba(255,255,179,.2),0 0 10px rgba(255,255,179,.7);
+  }
+  .h-top-slot,.h-bot-slot{
+    align-self:stretch;
+    margin:0 0 8px 0;
+  }
+  .h-card{border-radius:14px;padding:13px 14px}
+
+  .current-strip{grid-template-columns:1fr;margin-top:20px}
+  .current-box{padding:14px 16px}
+  .about-top{grid-template-columns:1fr;gap:32px}
+  .about-visual{min-height:280px}
+  .contact-row{display:block}
+  .email{display:block;margin-bottom:20px;word-break:break-all}
+  .footer{gap:12px;flex-wrap:wrap;padding:20px 18px}
+}
+@media(prefers-reduced-motion:reduce){.hero-video{display:none}}
+</style>
+</head>
+<body>
+<div class="page-loader" id="pageLoader" aria-label="Loading">
+  <div class="gb-spinner">
+    <div></div><div></div><div></div><div></div><div></div>
+    <div></div><div></div><div></div><div></div><div></div>
+  </div>
+</div>
+
+<header class="nav">
+  <a class="brand" href="#">GIGI'S PORTFOLIO</a>
+  <nav class="navlinks">
+    <a href="#work" data-i18n="navWork">Selected work</a>
+    <a href="#about" data-i18n="navAbout">About</a>
+    <a href="#contact" data-i18n="navContact">Contact ↗</a>
+    <div class="lang-toggle-cont" title="Switch language: KA / EN">
+      <span class="lang-code" id="langCodeKa">KA</span>
+      <input class="lang-toggle-input" id="langToggle" name="langToggle" type="checkbox" checked aria-label="Toggle language between Georgian and English">
+      <label class="lang-toggle-label" for="langToggle">
+        <div class="lang-cont-icon">
+          <span style="--width:2;--deg:25;--duration:11" class="lang-sparkle"></span>
+          <span style="--width:1;--deg:100;--duration:18" class="lang-sparkle"></span>
+          <span style="--width:1;--deg:280;--duration:5" class="lang-sparkle"></span>
+          <span style="--width:2;--deg:200;--duration:3" class="lang-sparkle"></span>
+          <span style="--width:2;--deg:30;--duration:20" class="lang-sparkle"></span>
+          <span style="--width:2;--deg:300;--duration:9" class="lang-sparkle"></span>
+          <span style="--width:1;--deg:250;--duration:4" class="lang-sparkle"></span>
+          <span style="--width:2;--deg:210;--duration:8" class="lang-sparkle"></span>
+          <span style="--width:2;--deg:100;--duration:9" class="lang-sparkle"></span>
+          <span style="--width:1;--deg:15;--duration:13" class="lang-sparkle"></span>
+          <span style="--width:1;--deg:75;--duration:18" class="lang-sparkle"></span>
+          <span style="--width:2;--deg:65;--duration:6" class="lang-sparkle"></span>
+          <span class="lang-flag lang-flag-ka" aria-hidden="true">
+            <svg viewBox="0 0 30 20"><rect width="30" height="20" fill="#fff"/><rect x="12" width="6" height="20" fill="#e11d2a"/><rect y="7.5" width="30" height="5" fill="#e11d2a"/><path d="M5 2.5h2v2h2v2H7v2H5v-2H3v-2h2zm18 0h2v2h2v2h-2v2h-2v-2h-2v-2h2zM5 11.5h2v2h2v2H7v2H5v-2H3v-2h2zm18 0h2v2h2v2h-2v2h-2v-2h-2v-2h2z" fill="#e11d2a"/></svg>
+          </span>
+          <span class="lang-flag lang-flag-en" aria-hidden="true">
+            <svg viewBox="0 0 60 40"><rect width="60" height="40" fill="#012169"/><path d="M0 0L60 40M60 0L0 40" stroke="#fff" stroke-width="8"/><path d="M0 0L60 40M60 0L0 40" stroke="#c8102e" stroke-width="4.5"/><path d="M30 0V40M0 20H60" stroke="#fff" stroke-width="13"/><path d="M30 0V40M0 20H60" stroke="#c8102e" stroke-width="8"/></svg>
+          </span>
+        </div>
+      </label>
+      <span class="lang-code" id="langCodeEn">EN</span>
+    </div>
+  </nav>
+</header>
+<main>
+<section class="hero">
+  <video class="hero-video" id="heroVideo" autoplay muted loop playsinline preload="metadata" poster="https://images.unsplash.com/photo-1485846234645-a62644f84728?auto=format&fit=crop&w=2200&q=85">
+    <source src="./hero.mp4" type="video/mp4">
+  </video>
+  <div class="hero-scrim" aria-hidden="true"></div>
+  <div class="eyebrow" data-i18n="eyebrow">Photographer · Videographer · Visual storyteller</div>
+  <h1 data-i18n="heroTitle">Frames<br>with feeling.</h1>
+  <div class="hero-bottom">
+    <p data-i18n="heroDesc">Creating visual stories through photography, motion and a cinematic point of view. Based in Batumi, available worldwide.</p>
+    <div class="scroll-rec-wrapper">
+      <button type="button" class="scroll-rec-btn" onclick="document.getElementById('work').scrollIntoView({behavior:'smooth'})" aria-label="Scroll to explore">
+        <span class="scroll-rec-txt" data-i18n="scrollBtn">Scroll ↓</span>
+        <div class="scroll-rec-dot scroll-rec-pulse"></div>
+      </button>
+    </div>
+  </div>
+</section>
+<section id="work">
+<div class="section-head"><div><div class="kicker" data-i18n="workKicker">01 / Portfolio</div><h2><span data-i18n="workTitle">Selected work</span><span style="color:var(--warm)">.</span></h2></div><p class="section-note" data-i18n="workNote">A selection of visual projects, moments and stories. More work coming soon.</p></div>
+<div class="filters"><button class="filter active" data-filter="all" data-i18n="filterAll">All work</button><button class="filter" data-filter="photo" data-i18n="filterPhoto">Photography</button><button class="filter" data-filter="film" data-i18n="filterFilm">Film & video</button><button class="filter" data-filter="construction" data-i18n="filterConstruction">Construction</button><button class="filter" data-filter="hotel" data-i18n="filterHotel">Hotels</button><button class="filter" data-filter="restaurant" data-i18n="filterRestaurant">Restaurants</button></div>
+<div class="grid" id="workGrid">
+  <div class="work company-card" data-kind="hotel" id="le-meridien-batumi">
+    <button type="button" class="company-toggle" aria-expanded="false">
+      <div class="company-toggle-left">
+        <span class="company-name" data-i18n="leMeridienTitle">Le Méridien Batumi</span>
+        <span class="company-pill" data-i18n="typeHotel">Hotels</span>
+      </div>
+      <div class="company-toggle-right">
+        <span class="company-cta" data-i18n="viewVideos">View videos</span>
+        <span class="company-arrow">↓</span>
+      </div>
+    </button>
+    <div class="company-panel">
+      <!-- Elfsight Instagram Feed | Untitled Instagram Feed -->
+      <div class="elfsight-app-e3cb3ff2-7a94-4fe3-83cd-b280479b628b"></div>
+    </div>
+  </div>
+
+  <div class="work company-card" data-kind="construction" id="construction-feed">
+    <button type="button" class="company-toggle" aria-expanded="false">
+      <div class="company-toggle-left">
+        <span class="company-name" data-i18n="constructionFeedTitle">Horizon Group Batumi</span>
+        <span class="company-pill" data-i18n="typeConstruction">Construction</span>
+      </div>
+      <div class="company-toggle-right">
+        <span class="company-cta" data-i18n="viewVideos">View videos</span>
+        <span class="company-arrow">↓</span>
+      </div>
+    </button>
+    <div class="company-panel">
+      <!-- Elfsight Instagram Feed | Untitled Instagram Feed -->
+      <div class="elfsight-app-ad97abb2-ba80-45e5-8000-ad6dcffc4c0b"></div>
+    </div>
+  </div>
+</div>
+</section>
+<section class="social">
+<div class="section-head"><div><div class="kicker" data-i18n="socialKicker">02 / Elsewhere</div><h2><span data-i18n="socialTitle">Find me online</span><span style="color:var(--warm)">.</span></h2></div><p class="section-note" data-i18n="socialNote">Follow the process, discover new work and watch projects in motion.</p></div>
+<div class="social-grid">
+<div class="social-card"><div><div class="platform">Instagram</div><h3 data-i18n="igTitle">Visual diary.</h3><p data-i18n="igDesc">Photography, Reels and behind-the-scenes moments.</p></div><a href="https://instagram.com/" target="_blank" data-i18n="igLink">Visit Instagram ↗</a></div>
+<div class="social-card"><div><div class="platform">YouTube</div><h3 data-i18n="ytTitle">Stories in motion.</h3><p data-i18n="ytDesc">Video projects, films and selected moving images.</p></div><a href="https://youtube.com/" target="_blank" data-i18n="ytLink">Visit YouTube ↗</a></div>
+<div class="social-card"><div><div class="platform">LinkedIn</div><h3 data-i18n="liTitle">Let's connect.</h3><p data-i18n="liDesc">Professional background, collaborations and opportunities.</p></div><a href="https://linkedin.com/" target="_blank" data-i18n="liLink">Visit LinkedIn ↗</a></div>
+</div>
+</section>
+<section id="experience">
+  <div class="journey">
+    <div class="journey-head">
+      <div>
+        <div class="kicker" data-i18n="journeyKicker">Career Trajectory</div>
+        <h3 data-i18n="journeyTitle">Work experience</h3>
+      </div>
+      <span class="journey-hint" data-i18n="journeyHint">Scroll horizontally →</span>
+    </div>
+
+    <div class="h-timeline-wrap">
+      <div class="h-timeline">
+        <div class="h-year-row" style="grid-column:1"><span class="h-dot"></span><span class="h-date" data-i18n="d1">2021–2022</span></div>
+        <div class="h-node h-top-slot" style="grid-column:1">
+          <div class="h-card">
+            <div class="h-card-top"><span class="cat-icon cat-icon--hotel" title="Hospitality"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 21V5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v16M2 21h20M8 7h2M14 7h2M8 11h2M14 11h2M10 21v-5h4v5"/></svg></span></div>
+            <div class="h-role" data-i18n="r1">Administrator</div>
+            <div class="h-org">Best Western Premier Batumi</div>
+          </div>
+        </div>
+
+        <div class="h-year-row" style="grid-column:2"><span class="h-date" data-i18n="d2">2022–2023</span><span class="h-dot"></span></div>
+        <div class="h-node h-bot-slot" style="grid-column:2">
+          <div class="h-card">
+            <div class="h-card-top"><span class="cat-icon cat-icon--hotel" title="Resort"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3v4M5.6 7.6l2.8 2.8M18.4 7.6l-2.8 2.8M3 18h18M6 18c0-3.3 2.7-6 6-6s6 2.7 6 6"/></svg></span></div>
+            <div class="h-role" data-i18n="r2">Reception Administrator</div>
+            <div class="h-org">Litz Resort</div>
+          </div>
+        </div>
+
+        <div class="h-year-row" style="grid-column:3"><span class="h-dot"></span><span class="h-date" data-i18n="d3">2023</span></div>
+        <div class="h-node h-top-slot" style="grid-column:3">
+          <div class="h-card">
+            <div class="h-card-top"><span class="cat-icon cat-icon--hotel" title="Resort"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3v4M5.6 7.6l2.8 2.8M18.4 7.6l-2.8 2.8M3 18h18M6 18c0-3.3 2.7-6 6-6s6 2.7 6 6"/></svg></span></div>
+            <div class="h-role" data-i18n="r3">Senior Reception Admin</div>
+            <div class="h-org">Litz Resort</div>
+          </div>
+        </div>
+
+        <div class="h-year-row" style="grid-column:4"><span class="h-date" data-i18n="d4">2023–2024</span><span class="h-dot"></span></div>
+        <div class="h-node h-bot-slot" style="grid-column:4">
+          <div class="h-card">
+            <div class="h-card-top"><span class="cat-icon cat-icon--hotel" title="Resort"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3v4M5.6 7.6l2.8 2.8M18.4 7.6l-2.8 2.8M3 18h18M6 18c0-3.3 2.7-6 6-6s6 2.7 6 6"/></svg></span></div>
+            <div class="h-role" data-i18n="r4">Assistant Manager / Reception</div>
+            <div class="h-org">Litz Resort</div>
+          </div>
+        </div>
+
+        <div class="h-year-row" style="grid-column:5"><span class="h-dot"></span><span class="h-date" data-i18n="d5">2024</span></div>
+        <div class="h-node h-top-slot" style="grid-column:5">
+          <div class="h-card">
+            <div class="h-card-top"><span class="cat-icon cat-icon--hotel" title="Hospitality Marketing"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 21V5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v16M2 21h20M8 7h2M14 7h2M8 11h2M14 11h2M10 21v-5h4v5"/></svg></span></div>
+            <div class="h-role" data-i18n="r5">Marketing Coordinator (Intern)</div>
+            <div class="h-org">Hilton Batumi</div>
+          </div>
+        </div>
+
+        <div class="h-year-row" style="grid-column:6"><span class="h-date" data-i18n="d6">2024–2025</span><span class="h-dot"></span></div>
+        <div class="h-node h-bot-slot" style="grid-column:6">
+          <div class="h-card">
+            <div class="h-card-top"><span class="cat-icon cat-icon--marketing" title="Digital Ads"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 11v2a2 2 0 0 0 2 2h2l5 4V5L7 9H5a2 2 0 0 0-2 2zM16 8.5a5 5 0 0 1 0 7"/></svg></span></div>
+            <div class="h-role" data-i18n="r6">Advertiser</div>
+            <div class="h-org">Zarebi (Online)</div>
+          </div>
+        </div>
+
+        <div class="h-year-row" style="grid-column:7"><span class="h-dot"></span><span class="h-date" data-i18n="d7">2024–2025</span></div>
+        <div class="h-node h-top-slot" style="grid-column:7">
+          <div class="h-card">
+            <div class="h-card-top"><span class="cat-icon cat-icon--marketing" title="Marketing"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 3v18h18M7 14l4-4 3 3 5-6"/></svg></span></div>
+            <div class="h-role" data-i18n="r7">Marketing Manager</div>
+            <div class="h-org">Continental Business Mgmt</div>
+          </div>
+        </div>
+
+        <div class="h-year-row" style="grid-column:8"><span class="h-date" data-i18n="d8">2024–2025</span><span class="h-dot"></span></div>
+        <div class="h-node h-bot-slot" style="grid-column:8">
+          <div class="h-card">
+            <div class="h-card-top"><span class="cat-icon cat-icon--dining" title="Restaurant"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 3v8a3 3 0 0 0 6 0V3M9 3v18M17 3v18M17 10h3a2 2 0 0 0 2-2V3"/></svg></span></div>
+            <div class="h-role" data-i18n="r8">Marketing / Content Creator</div>
+            <div class="h-org">Sakhli Khuloze</div>
+          </div>
+        </div>
+
+        <div class="h-year-row" style="grid-column:9"><span class="h-dot"></span><span class="h-date" data-i18n="d9">2025–2026</span></div>
+        <div class="h-node h-top-slot" style="grid-column:9">
+          <div class="h-card">
+            <div class="h-card-top"><span class="cat-icon cat-icon--creative" title="Content & Real Estate"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="6" width="14" height="12" rx="2"/><path d="M17 10l4-2v8l-4-2z"/></svg></span></div>
+            <div class="h-role" data-i18n="r9">Content Creator</div>
+            <div class="h-org">Horizon Group Batumi</div>
+          </div>
+        </div>
+
+        <div class="h-year-row" style="grid-column:10"><span class="h-date" data-i18n="d10">2026</span><span class="h-dot"></span></div>
+        <div class="h-node h-bot-slot" style="grid-column:10">
+          <div class="h-card">
+            <div class="h-card-top"><span class="cat-icon cat-icon--dining" title="Restaurant"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 3v8a3 3 0 0 0 6 0V3M9 3v18M17 3v18M17 10h3a2 2 0 0 0 2-2V3"/></svg></span></div>
+            <div class="h-role" data-i18n="r10">Photo / Videographer</div>
+            <div class="h-org">SAMA (Asian Restaurant)</div>
+          </div>
+        </div>
+
+        <div class="h-node is-current h-year-row" style="grid-column:11"><span class="h-dot"></span><span class="h-date" data-i18n="d11">May 2025 – Now</span></div>
+        <div class="h-node h-is-current is-current h-top-slot" style="grid-column:11">
+          <div class="h-card">
+            <div class="h-card-top"><span class="cat-icon cat-icon--hotel" title="Luxury Hotel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 21V5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v16M2 21h20M8 7h2M14 7h2M8 11h2M14 11h2M10 21v-5h4v5"/></svg></span><span class="h-badge" data-i18n="currentBadge">Current</span></div>
+            <div class="h-role" data-i18n="r11">Photo / Videographer</div>
+            <div class="h-org">Le Méridien Batumi</div>
+          </div>
+        </div>
+
+        <div class="h-node is-current h-year-row" style="grid-column:12"><span class="h-date" data-i18n="d12">Dec 2025 – Now</span><span class="h-dot"></span></div>
+        <div class="h-node is-current h-bot-slot" style="grid-column:12">
+          <div class="h-card">
+            <div class="h-card-top"><span class="cat-icon cat-icon--creative" title="Video Production"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="6" width="14" height="12" rx="2"/><path d="M17 10l4-2v8l-4-2z"/></svg></span><span class="h-badge" data-i18n="currentBadge">Current</span></div>
+            <div class="h-role" data-i18n="r12">Videographer</div>
+            <div class="h-org">Like House</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="current-strip">
+      <div class="current-box">
+        <div class="current-box-left">
+          <span class="cat-icon cat-icon--hotel" title="Luxury Hotel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 21V5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v16M2 21h20M8 7h2M14 7h2M8 11h2M14 11h2M10 21v-5h4v5"/></svg></span>
+          <div>
+            <div class="current-box-label" data-i18n="curLabel1">Current Role · Since May 2025</div>
+            <div class="current-box-role" data-i18n="r11">Photo / Videographer</div>
+            <div class="current-box-org">Le Méridien Batumi</div>
+          </div>
+        </div>
+        <span class="live-pill" data-i18n="currentBadge">Current</span>
+      </div>
+      <div class="current-box">
+        <div class="current-box-left">
+          <span class="cat-icon cat-icon--creative" title="Video Production"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="6" width="14" height="12" rx="2"/><path d="M17 10l4-2v8l-4-2z"/></svg></span>
+          <div>
+            <div class="current-box-label" data-i18n="curLabel2">Current Role · Since Dec 2025</div>
+            <div class="current-box-role" data-i18n="r12">Videographer</div>
+            <div class="current-box-org">Like House</div>
+          </div>
+        </div>
+        <span class="live-pill" data-i18n="currentBadge">Current</span>
+      </div>
+    </div>
+  </div>
+</section>
+<section id="about">
+  <div class="about-top">
+    <div class="about-visual" role="img" aria-label="Landscape photograph"></div>
+    <div class="about-copy">
+      <div class="kicker" data-i18n="aboutKicker">03 / About</div>
+      <h2 data-i18n="aboutTitle">Seeing the story<br>in every frame.</h2>
+      <p data-i18n="aboutP1">I'm Gigi Beridze, a photographer and videographer focused on creating thoughtful visual content. I work across commercial projects, portraits, places and stories — bringing together composition, light and movement.</p>
+      <p data-i18n="aboutP2">Based in Batumi, Georgia. Open to creative collaborations and new projects.</p>
+      <div class="tags"><span data-i18n="tagPhoto">Photography</span><span data-i18n="tagVideo">Videography</span><span data-i18n="tagEdit">Editing</span><span data-i18n="tagStory">Visual storytelling</span></div>
+    </div>
+  </div>
+</section>
+<section class="contact" id="contact">
+  <div class="kicker" data-i18n="contactKicker">04 / Contact</div>
+  <h2><span data-i18n="contactTitle">Have a story<br>to tell</span><span style="color:var(--warm)">?</span></h2>
+  <div class="contact-row"><a class="email" href="mailto:hello@gigiberidze.com">hello@gigiberidze.com ↗</a><div class="navlinks"><a href="https://instagram.com/" target="_blank">Instagram</a><a href="https://linkedin.com/" target="_blank">LinkedIn</a></div></div>
+</section>
+</main>
+<footer class="footer"><span>© 2026 Gigi Beridze</span><span data-i18n="footerTag">Designed to tell stories.</span><a href="#" data-i18n="backTop">Back to top ↑</a></footer>
+<script>
+const heroVideo=document.getElementById('heroVideo');
+if(heroVideo&&navigator.connection&&navigator.connection.saveData){heroVideo.remove()}
+document.querySelectorAll('.filter').forEach(btn=>btn.addEventListener('click',()=>{document.querySelectorAll('.filter').forEach(b=>b.classList.remove('active'));btn.classList.add('active');const f=btn.dataset.filter;document.querySelectorAll('.work').forEach(card=>{const show=(f==='all'||card.dataset.kind===f);card.style.display=show?'block':'none'})}));
+const hideLoader=()=>{const l=document.getElementById('pageLoader');if(l)l.classList.add('is-hidden')};
+window.addEventListener('load',()=>setTimeout(hideLoader,250));
+setTimeout(hideLoader,4000);
+const translations={
+  en:{navWork:'Selected work',navAbout:'About',navContact:'Contact ↗',eyebrow:'Photographer · Videographer · Visual storyteller',heroTitle:'Frames<br>with feeling.',heroDesc:'Creating visual stories through photography, motion and a cinematic point of view. Based in Batumi, available worldwide.',scrollBtn:'Scroll ↓',workKicker:'01 / Portfolio',workTitle:'Selected work',workNote:'A selection of visual projects, moments and stories. More work coming soon.',filterAll:'All work',filterPhoto:'Photography',filterFilm:'Film & video',filterConstruction:'Construction',filterHotel:'Hotels',filterRestaurant:'Restaurants',leMeridienTitle:'Le Méridien Batumi',constructionFeedTitle:'Horizon Group Batumi',viewVideos:'View videos',hideVideos:'Hide videos',typeRestaurant:'Restaurants ↗',typeConstruction:'Construction ↗',typeHotel:'Hotels ↗',socialKicker:'02 / Elsewhere',socialTitle:'Find me online',socialNote:'Follow the process, discover new work and watch projects in motion.',igTitle:'Visual diary.',igDesc:'Photography, Reels and behind-the-scenes moments.',igLink:'Visit Instagram ↗',ytTitle:'Stories in motion.',ytDesc:'Video projects, films and selected moving images.',ytLink:'Visit YouTube ↗',liTitle:"Let's connect.",liDesc:'Professional background, collaborations and opportunities.',liLink:'Visit LinkedIn ↗',aboutKicker:'03 / About',aboutTitle:'Seeing the story<br>in every frame.',aboutP1:"I'm Gigi Beridze, a photographer and videographer focused on creating thoughtful visual content. I work across commercial projects, portraits, places and stories — bringing together composition, light and movement.",aboutP2:'Based in Batumi, Georgia. Open to creative collaborations and new projects.',tagPhoto:'Photography',tagVideo:'Videography',tagEdit:'Editing',tagStory:'Visual storytelling',journeyKicker:'Career Trajectory',journeyTitle:'Work experience',journeyHint:'Scroll horizontally →',currentBadge:'Current',curLabel1:'Current Role · Since May 2025',curLabel2:'Current Role · Since Dec 2025',d1:'2021–2022',r1:'Administrator',d2:'2022–2023',r2:'Reception Administrator',d3:'2023',r3:'Senior Reception Admin',d4:'2023–2024',r4:'Assistant Manager / Reception',d5:'2024',r5:'Marketing Coordinator (Intern)',d6:'2024–2025',r6:'Advertiser',d7:'2024–2025',r7:'Marketing Manager',d8:'2024–2025',r8:'Marketing / Content Creator',d9:'2025–2026',r9:'Content Creator',d10:'2026',r10:'Photo / Videographer',d11:'May 2025 – Now',r11:'Photo / Videographer',d12:'Dec 2025 – Now',r12:'Videographer',contactKicker:'04 / Contact',contactTitle:'Have a story<br>to tell',footerTag:'Designed to tell stories.',backTop:'Back to top ↑'},
+  ka:{navWork:'რჩეული ნამუშევრები',navAbout:'შესახებ',navContact:'კონტაქტი ↗',eyebrow:'ფოტოგრაფი · ვიდეოგრაფი · ვიზუალური მთხრობელი',heroTitle:'კადრები<br>ემოციით.',heroDesc:'ვქმნი ვიზუალურ ისტორიებს ფოტოგრაფიის, მოძრაობისა და კინემატოგრაფიული ხედვის გზით. ბათუმიდან, ხელმისაწვდომი მსოფლიოში.',scrollBtn:'ჩასქროლე ↓',workKicker:'01 / პორტფოლიო',workTitle:'რჩეული ნამუშევრები',workNote:'ვიზუალური პროექტების, მომენტებისა და ისტორიების შერჩევა. მალე დაემატება.',filterAll:'ყველა',filterPhoto:'ფოტოგრაფია',filterFilm:'ვიდეო',filterConstruction:'მშენებლობა',filterHotel:'სასტუმროები',filterRestaurant:'რესტორნები',leMeridienTitle:'Le Méridien Batumi',constructionFeedTitle:'Horizon Group Batumi',viewVideos:'ვიდეოების ნახვა',hideVideos:'დამალვა',typeRestaurant:'რესტორნები ↗',typeConstruction:'მშენებლობა ↗',typeHotel:'სასტუმროები ↗',socialKicker:'02 / სოც. ქსელები',socialTitle:'მიპოვე ონლაინ',socialNote:'გამოყევი პროცესს, აღმოაჩინე ახალი ნამუშევრები და ნახე მოძრაობაში.',igTitle:'ვიზუალური დღიური.',igDesc:'ფოტოგრაფია, Reels და კულისებს მიღმა მომენტები.',igLink:'Instagram-ზე გადასვლა ↗',ytTitle:'ისტორიები მოძრაობაში.',ytDesc:'ვიდეოპროექტები, ფილმები და შერჩეული კადრები.',ytLink:'YouTube-ზე გადასვლა ↗',liTitle:'დავუკავშირდეთ.',liDesc:'პროფესიული გამოცდილება, კოლაბორაციები და შესაძლებლობები.',liLink:'LinkedIn-ზე გადასვლა ↗',aboutKicker:'03 / შესახებ',aboutTitle:'ისტორიის დანახვა<br>ყველა კადრში.',aboutP1:'მე ვარ გიგი ბერიძე — ფოტოგრაფი და ვიდეოგრაფი, რომელიც შინაარსიანი ვიზუალური კონტენტის შექმნაზეა ორიენტირებული. ვმუშაობ კომერციულ პროექტებზე, პორტრეტებსა და სივრცეებზე.',aboutP2:'ბათუმი, საქართველო. ღია ვარ შემოქმედებითი კოლაბორაციებისა და ახალი პროექტებისთვის.',tagPhoto:'ფოტოგრაფია',tagVideo:'ვიდეოგრაფია',tagEdit:'მონტაჟი',tagStory:'ვიზუალური თხრობა',journeyKicker:'გამოცდილების ხაზი',journeyTitle:'სამსახურეობრივი გამოცდილება',journeyHint:'გადასქროლე ჰორიზონტალურად →',currentBadge:'აქტიური',curLabel1:'აქტიური · 2025 მაისიდან',curLabel2:'აქტიური · 2025 დეკემბრიდან',d1:'2021–2022',r1:'ადმინისტრატორი',d2:'2022–2023',r2:'ადმინისტრატორი / რესეფშენი',d3:'2023',r3:'უფროსი ადმინისტრატორი',d4:'2023–2024',r4:'ასისტენტ მენეჯერი / რესეფშენი',d5:'2024',r5:'მარკეტინგის კოორდინატორი (სტაჟირება)',d6:'2024–2025',r6:'Advertiser',d7:'2024–2025',r7:'მარკეტინგის მენეჯერი',d8:'2024–2025',r8:'მარკეტინგი / კონტენტ კრეატორი',d9:'2025–2026',r9:'კონტენტ კრეატორი',d10:'2026',r10:'ფოტო / ვიდეოგრაფი',d11:'2025 მაისი – დღემდე',r11:'ფოტო / ვიდეოგრაფი',d12:'2025 დეკემბერი – დღემდე',r12:'ვიდეოგრაფი',contactKicker:'04 / კონტაქტი',contactTitle:'გაქვს ისტორია<br>მოსაყოლი',footerTag:'შექმნილია ისტორიებისთვის.',backTop:'ზემოთ ასვლა ↑'}
+};
+const langToggle=document.getElementById('langToggle');
+const langCodeKa=document.getElementById('langCodeKa');
+const langCodeEn=document.getElementById('langCodeEn');
+const updateCompanyCtas=isEn=>{
+  const dict=translations[isEn?'en':'ka'];
+  document.querySelectorAll('.company-card').forEach(card=>{
+    const cta=card.querySelector('.company-cta');
+    if(cta)cta.textContent=card.classList.contains('is-open')?dict.hideVideos:dict.viewVideos;
+  });
+};
+document.querySelectorAll('.company-toggle').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    const card=btn.closest('.company-card');
+    const isOpen=card.classList.toggle('is-open');
+    btn.setAttribute('aria-expanded',isOpen?'true':'false');
+    updateCompanyCtas(langToggle.checked);
+  });
+});
+const applyLang=isEn=>{
+  const dict=translations[isEn?'en':'ka'];
+  document.documentElement.lang=isEn?'en':'ka';
+  langCodeKa.classList.toggle('is-active',!isEn);
+  langCodeEn.classList.toggle('is-active',isEn);
+  document.querySelectorAll('[data-i18n]').forEach(el=>{const k=el.dataset.i18n;if(dict[k])el.innerHTML=dict[k]});
+  updateCompanyCtas(isEn);
+};
+langToggle.addEventListener('change',()=>applyLang(langToggle.checked));
+applyLang(langToggle.checked);
+</script>
+</body></html>
