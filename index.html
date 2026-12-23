@@ -24,13 +24,29 @@
 .page-loader.is-hidden{opacity:0;visibility:hidden;pointer-events:none}
 
 /*
-From Uiverse.io by PriyanshuGupta28 - https://uiverse.io/PriyanshuGupta28/calm-earwig-94
-MIT License, Copyright (c) PriyanshuGupta28 (Priyanshu Gupta)
+From Uiverse.io by Li-Deheng - https://uiverse.io/Li-Deheng/bright-firefox-37
+MIT License, Copyright (c) Li-Deheng (李德恒)
 */
-.gb-spinner{position:relative;width:9px;height:9px;transform:scale(2.4)}
-.gb-spinner div{position:absolute;width:50%;height:150%;background:var(--warm);border-radius:1px;transform:rotate(calc(var(--rotation) * 1deg)) translate(0, calc(var(--translation) * 1%));animation:gb-spinner-fzua35 1s calc(var(--delay) * 1s) infinite ease}
-.gb-spinner div:nth-child(1){--delay:.1;--rotation:36;--translation:150}.gb-spinner div:nth-child(2){--delay:.2;--rotation:72;--translation:150}.gb-spinner div:nth-child(3){--delay:.3;--rotation:108;--translation:150}.gb-spinner div:nth-child(4){--delay:.4;--rotation:144;--translation:150}.gb-spinner div:nth-child(5){--delay:.5;--rotation:180;--translation:150}.gb-spinner div:nth-child(6){--delay:.6;--rotation:216;--translation:150}.gb-spinner div:nth-child(7){--delay:.7;--rotation:252;--translation:150}.gb-spinner div:nth-child(8){--delay:.8;--rotation:288;--translation:150}.gb-spinner div:nth-child(9){--delay:.9;--rotation:324;--translation:150}.gb-spinner div:nth-child(10){--delay:1;--rotation:360;--translation:150}
-@keyframes gb-spinner-fzua35{0%,10%,20%,30%,50%,60%,70%,80%,90%,100%{transform:rotate(calc(var(--rotation) * 1deg)) translate(0, calc(var(--translation) * 1%))}50%{transform:rotate(calc(var(--rotation) * 1deg)) translate(0, calc(var(--translation) * 1.5%))}}
+.gb-dots-loader{display:flex;justify-content:center;align-items:center;--color:var(--warm);--animation:2s ease-in-out infinite}
+.gb-dots-loader .gb-circle{display:flex;align-items:center;justify-content:center;position:relative;width:20px;height:20px;border:solid 2px var(--color);border-radius:50%;margin:0 10px;background-color:transparent;animation:gb-circle-keys var(--animation)}
+.gb-dots-loader .gb-circle .gb-dot{position:absolute;transform:translate(-50%,-50%);width:16px;height:16px;border-radius:50%;background-color:var(--color);animation:gb-dot-keys var(--animation)}
+.gb-dots-loader .gb-circle .gb-outline{position:absolute;transform:translate(-50%,-50%);width:20px;height:20px;border-radius:50%;animation:gb-outline-keys var(--animation)}
+.gb-dots-loader .gb-circle:nth-child(2){animation-delay:.3s}
+.gb-dots-loader .gb-circle:nth-child(3){animation-delay:.6s}
+.gb-dots-loader .gb-circle:nth-child(4){animation-delay:.9s}
+.gb-dots-loader .gb-circle:nth-child(5){animation-delay:1.2s}
+.gb-dots-loader .gb-circle:nth-child(2) .gb-dot{animation-delay:.3s}
+.gb-dots-loader .gb-circle:nth-child(3) .gb-dot{animation-delay:.6s}
+.gb-dots-loader .gb-circle:nth-child(4) .gb-dot{animation-delay:.9s}
+.gb-dots-loader .gb-circle:nth-child(5) .gb-dot{animation-delay:1.2s}
+.gb-dots-loader .gb-circle:nth-child(1) .gb-outline{animation-delay:.9s}
+.gb-dots-loader .gb-circle:nth-child(2) .gb-outline{animation-delay:1.2s}
+.gb-dots-loader .gb-circle:nth-child(3) .gb-outline{animation-delay:1.5s}
+.gb-dots-loader .gb-circle:nth-child(4) .gb-outline{animation-delay:1.8s}
+.gb-dots-loader .gb-circle:nth-child(5) .gb-outline{animation-delay:2.1s}
+@keyframes gb-circle-keys{0%{transform:scale(1);opacity:1}50%{transform:scale(1.5);opacity:.5}100%{transform:scale(1);opacity:1}}
+@keyframes gb-dot-keys{0%{transform:scale(1)}50%{transform:scale(0)}100%{transform:scale(1)}}
+@keyframes gb-outline-keys{0%{transform:scale(0);outline:solid 20px var(--color);outline-offset:0;opacity:1}100%{transform:scale(1);outline:solid 0 transparent;outline-offset:20px;opacity:0}}
 
 /*
 From Uiverse.io by MuhammadHasann - https://uiverse.io/MuhammadHasann/nasty-moth-15
@@ -88,7 +104,7 @@ section{padding:110px 5vw;background:var(--bg)}.section-head{display:flex;justif
 .filters{display:flex;gap:9px;flex-wrap:wrap;margin:0 0 28px}.filter{border:1px solid #595966;background:transparent;color:#d6d6de;border-radius:30px;padding:9px 15px;font-size:10px;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;transition:all .2s ease}.filter.active,.filter:hover{background:var(--accent);color:#ffffff;border-color:var(--accent)}
 .grid{display:grid;grid-template-columns:1.15fr .85fr;gap:18px}.work{position:relative;min-height:340px;background:var(--card);overflow:hidden;border:1px solid var(--line)}.work:nth-child(3n){grid-column:1/-1;min-height:460px}.work img{width:100%;height:100%;min-height:inherit;object-fit:cover;display:block;filter:brightness(.82);transition:transform .7s,filter .7s}.work:hover img{transform:scale(1.035);filter:brightness(1)}.work-info{position:absolute;left:24px;right:24px;bottom:22px;display:flex;justify-content:space-between;align-items:end;padding:12px 16px;background:rgba(47,47,55,.86);backdrop-filter:blur(8px);border:1px solid var(--line)}.work-title{font-size:clamp(20px,3vw,34px);letter-spacing:-.04em;color:#ffffff;font-weight:500}.work-type{font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:var(--warm);font-weight:700}
 
-/* Company highlight accordion cards with full first-row preview + fade-out */
+/* Company highlight accordion cards with blurred preview + center View Video overlay */
 .company-card{grid-column:1/-1;min-height:0;background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden;transition:border-color .25s ease,box-shadow .25s ease}
 .company-card:nth-child(3n){min-height:0}
 .company-card:hover,.company-card.is-open{border-color:var(--warm);box-shadow:0 0 0 1px rgba(255,255,179,.22),0 14px 30px rgba(0,0,0,.28)}
@@ -99,10 +115,46 @@ section{padding:110px 5vw;background:var(--bg)}.section-head{display:flex;justif
 .company-toggle-right{display:flex;align-items:center;gap:12px;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:700;flex-shrink:0}
 .company-arrow{width:28px;height:28px;border-radius:50%;border:1px solid var(--line);display:inline-flex;align-items:center;justify-content:center;color:var(--warm);transition:transform .3s ease,background .25s ease,color .25s ease}
 .company-card.is-open .company-arrow{transform:rotate(180deg);background:var(--warm);color:#2f2f37;border-color:var(--warm)}
-.company-panel{display:block;position:relative;max-height:680px;overflow:hidden;padding:0 24px 24px;border-top:1px solid var(--line);transition:max-height .6s ease}
-.company-panel::after{content:"";position:absolute;left:0;right:0;bottom:0;height:80px;background:linear-gradient(180deg, rgba(56,56,66,0) 0%, rgba(56,56,66,.82) 70%, var(--panel) 100%);pointer-events:none;transition:opacity .35s ease}
+
+.company-panel{display:block;position:relative;max-height:460px;overflow:hidden;padding:0 24px 24px;border-top:1px solid var(--line);transition:max-height .6s ease}
+.company-widget-inner{transition:filter .4s ease,transform .4s ease;filter:blur(10px) brightness(.72);pointer-events:none;user-select:none}
+.company-blur-overlay{
+  position:absolute;
+  inset:0;
+  z-index:5;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background:radial-gradient(circle at center,rgba(47,47,55,.28) 0%,rgba(47,47,55,.68) 100%);
+  cursor:pointer;
+  transition:opacity .35s ease,visibility .35s ease;
+}
+.company-overlay-btn{
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+  padding:14px 28px;
+  border-radius:999px;
+  border:1.5px solid var(--warm);
+  background:rgba(47,47,55,.92);
+  color:var(--warm);
+  font-size:12px;
+  font-weight:700;
+  letter-spacing:.16em;
+  text-transform:uppercase;
+  cursor:pointer;
+  box-shadow:0 12px 32px rgba(0,0,0,.45),0 0 0 1px rgba(255,255,179,.2);
+  backdrop-filter:blur(10px);
+  transition:transform .2s ease,background .2s ease,color .2s ease;
+}
+.company-overlay-btn:hover{
+  transform:scale(1.05);
+  background:var(--warm);
+  color:#2f2f37;
+}
 .company-card.is-open .company-panel{max-height:3500px}
-.company-card.is-open .company-panel::after{opacity:0}
+.company-card.is-open .company-widget-inner{filter:none;pointer-events:auto;user-select:auto}
+.company-card.is-open .company-blur-overlay{opacity:0;visibility:hidden;pointer-events:none}
 
 /* Elfsight Instagram Feed color alignment for #2f2f37 dark theme */
 .company-panel .eapps-instagram-feed-header-user-info-username,
@@ -205,7 +257,8 @@ section{padding:110px 5vw;background:var(--bg)}.section-head{display:flex;justif
   .company-toggle{padding:16px 14px;gap:10px}
   .company-name{font-size:18px}
   .company-cta{display:none}
-  .company-panel{padding:0 10px 14px;max-height:520px}
+  .company-panel{padding:0 10px 14px;max-height:360px}
+  .company-overlay-btn{padding:12px 22px;font-size:11px}
 
   .social-grid{grid-template-columns:1fr}
   .social-card{min-height:150px;padding:20px}
@@ -269,9 +322,23 @@ section{padding:110px 5vw;background:var(--bg)}.section-head{display:flex;justif
 </head>
 <body>
 <div class="page-loader" id="pageLoader" aria-label="Loading">
-  <div class="gb-spinner">
-    <div></div><div></div><div></div><div></div><div></div>
-    <div></div><div></div><div></div><div></div><div></div>
+  <div class="gb-dots-loader">
+    <div class="gb-circle">
+      <div class="gb-dot"></div>
+      <div class="gb-outline"></div>
+    </div>
+    <div class="gb-circle">
+      <div class="gb-dot"></div>
+      <div class="gb-outline"></div>
+    </div>
+    <div class="gb-circle">
+      <div class="gb-dot"></div>
+      <div class="gb-outline"></div>
+    </div>
+    <div class="gb-circle">
+      <div class="gb-dot"></div>
+      <div class="gb-outline"></div>
+    </div>
   </div>
 </div>
 
@@ -344,8 +411,16 @@ section{padding:110px 5vw;background:var(--bg)}.section-head{display:flex;justif
       </div>
     </button>
     <div class="company-panel">
-      <!-- Elfsight Instagram Feed | Untitled Instagram Feed -->
-      <div class="elfsight-app-e3cb3ff2-7a94-4fe3-83cd-b280479b628b"></div>
+      <div class="company-blur-overlay" role="button" tabindex="0" aria-label="View videos">
+        <span class="company-overlay-btn">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+          <span class="company-overlay-text" data-i18n="viewVideos">View videos</span>
+        </span>
+      </div>
+      <div class="company-widget-inner">
+        <!-- Elfsight Instagram Feed | Untitled Instagram Feed -->
+        <div class="elfsight-app-e3cb3ff2-7a94-4fe3-83cd-b280479b628b"></div>
+      </div>
     </div>
   </div>
 
@@ -361,8 +436,16 @@ section{padding:110px 5vw;background:var(--bg)}.section-head{display:flex;justif
       </div>
     </button>
     <div class="company-panel">
-      <!-- Elfsight Instagram Feed | Untitled Instagram Feed -->
-      <div class="elfsight-app-ad97abb2-ba80-45e5-8000-ad6dcffc4c0b"></div>
+      <div class="company-blur-overlay" role="button" tabindex="0" aria-label="View videos">
+        <span class="company-overlay-btn">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+          <span class="company-overlay-text" data-i18n="viewVideos">View videos</span>
+        </span>
+      </div>
+      <div class="company-widget-inner">
+        <!-- Elfsight Instagram Feed | Untitled Instagram Feed -->
+        <div class="elfsight-app-ad97abb2-ba80-45e5-8000-ad6dcffc4c0b"></div>
+      </div>
     </div>
   </div>
 </div>
@@ -560,15 +643,32 @@ const updateCompanyCtas=isEn=>{
   const dict=translations[isEn?'en':'ka'];
   document.querySelectorAll('.company-card').forEach(card=>{
     const cta=card.querySelector('.company-cta');
-    if(cta)cta.textContent=card.classList.contains('is-open')?dict.hideVideos:dict.viewVideos;
+    const overlayText=card.querySelector('.company-overlay-text');
+    const label=card.classList.contains('is-open')?dict.hideVideos:dict.viewVideos;
+    if(cta)cta.textContent=label;
+    if(overlayText)overlayText.textContent=dict.viewVideos;
   });
 };
+const toggleCompanyCard=card=>{
+  const isOpen=card.classList.toggle('is-open');
+  const btn=card.querySelector('.company-toggle');
+  if(btn)btn.setAttribute('aria-expanded',isOpen?'true':'false');
+  updateCompanyCtas(langToggle.checked);
+};
 document.querySelectorAll('.company-toggle').forEach(btn=>{
-  btn.addEventListener('click',()=>{
-    const card=btn.closest('.company-card');
-    const isOpen=card.classList.toggle('is-open');
-    btn.setAttribute('aria-expanded',isOpen?'true':'false');
-    updateCompanyCtas(langToggle.checked);
+  btn.addEventListener('click',()=>toggleCompanyCard(btn.closest('.company-card')));
+});
+document.querySelectorAll('.company-blur-overlay').forEach(overlay=>{
+  overlay.addEventListener('click',()=>{
+    const card=overlay.closest('.company-card');
+    if(!card.classList.contains('is-open'))toggleCompanyCard(card);
+  });
+  overlay.addEventListener('keydown',e=>{
+    if(e.key==='Enter'||e.key===' '){
+      e.preventDefault();
+      const card=overlay.closest('.company-card');
+      if(!card.classList.contains('is-open'))toggleCompanyCard(card);
+    }
   });
 });
 const applyLang=isEn=>{
