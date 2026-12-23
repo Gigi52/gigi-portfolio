@@ -206,22 +206,6 @@ section{padding:110px 5vw;background:var(--bg)}.section-head{display:flex;justif
   .company-name{font-size:18px}
   .company-cta{display:none}
   .company-panel{padding:0 10px 14px;max-height:520px}
-  /* Elfsight mobile grid — კომპიუტერივით რამდენიმე სვეტად */
-@media(max-width:700px){
-  .company-panel [class*="Grid__GridContainer"],
-  .company-panel .eapps-instagram-feed-posts-grid-load-more-container + div,
-  .company-panel [class*="PostsGrid"] {
-    display: grid !important;
-    grid-template-columns: repeat(2, 1fr) !important; /* ან repeat(3, 1fr) თუ 3 სვეტი გინდა */
-    gap: 8px !important;
-  }
-  .company-panel [class*="Post__Container"],
-  .company-panel [class*="GridItem"] {
-    width: 100% !important;
-    max-width: 100% !important;
-    margin: 0 !important;
-  }
-}
 
   .social-grid{grid-template-columns:1fr}
   .social-card{min-height:150px;padding:20px}
