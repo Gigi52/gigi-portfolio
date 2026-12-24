@@ -7,6 +7,21 @@
 <title>Gigi Beridze — Visual Portfolio</title>
 <script src="https://elfsightcdn.com/platform.js" async></script>
 <style>
+@font-face {
+  font-family: 'BPG LE Studio 04';
+  src: url('./fonts/BPG LE Studio 04.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'BPG LE Studio 04 Caps';
+  src: url('./fonts/bpg-le-studio-04-caps-webfont.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
 :root{
   --bg:#2f2f37;
   --panel:#383842;
@@ -16,8 +31,27 @@
   --line:#454550;
   --accent:#4283a4;
   --warm:#ffffb3;
+  --font-main:'BPG LE Studio 04', Inter, Arial, sans-serif;
+  --font-caps:'BPG LE Studio 04 Caps', Inter, Arial, sans-serif;
 }
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,Arial,sans-serif;overflow-x:hidden}a{color:inherit;text-decoration:none}button{font:inherit}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font-main);overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+button{font:inherit}
+
+/* Main headings & primary titles -> bpg-le-studio-04-caps-webfont.ttf */
+h1, h2, h3, .brand, .company-name, .h-role, .current-box-role, .contact-card-value, .social-pill, .gear-name {
+  font-family: var(--font-caps);
+}
+
+/* Subtexts, descriptions, labels, pills, filters -> BPG LE Studio 04.ttf */
+p, .navlinks, .eyebrow, .kicker, .section-note, .work-disclaimer, .filter,
+.company-pill, .company-toggle-right, .company-overlay-btn, .gear-category,
+.gear-desc, .journey-hint, .h-date, .h-org, .h-badge, .current-box-label,
+.current-box-org, .live-pill, .contact-card-label, .footer, .lang-code {
+  font-family: var(--font-main);
+}
 
 /* Fullscreen page loader */
 .page-loader{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;background:var(--bg);transition:opacity .45s ease,visibility .45s ease}
@@ -94,11 +128,11 @@ MIT License, Copyright (c) mrhyddenn
 .hero-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;pointer-events:none}
 .hero-scrim{position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,rgba(47,47,55,.95) 0%,rgba(47,47,55,.76) 52%,rgba(47,47,55,.28) 100%),linear-gradient(0deg,var(--bg) 0%,transparent 52%)}
 .hero > :not(.hero-video):not(.hero-scrim){position:relative;z-index:2}
-.eyebrow{font-size:10px;letter-spacing:.23em;text-transform:uppercase;color:#2f2f37;background:var(--warm);display:inline-block;padding:6px 12px;width:fit-content;font-weight:700;margin-bottom:24px}.hero h1{font-size:clamp(54px,12vw,170px);line-height:.86;letter-spacing:-.08em;font-weight:500;margin:0;max-width:1100px;color:#ffffff}.hero-bottom{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-top:45px;max-width:1000px}.hero-bottom p{max-width:360px;color:#e0e0e6;font-size:14px;line-height:1.7;margin:0}
+.eyebrow{font-size:10px;letter-spacing:.23em;text-transform:uppercase;color:#2f2f37;background:var(--warm);display:inline-block;padding:6px 12px;width:fit-content;font-weight:700;margin-bottom:24px}.hero h1{font-size:clamp(54px,12vw,170px);line-height:.92;letter-spacing:-.05em;font-weight:500;margin:0;max-width:1100px;color:#ffffff}.hero-bottom{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-top:45px;max-width:1000px}.hero-bottom p{max-width:360px;color:#e0e0e6;font-size:14px;line-height:1.7;margin:0}
 
-/* Brands / Clients logo strip (narrow bar before Selected work) */
+/* Brands / Clients logo strip */
 .brands-strip{
-  padding:28px 5vw;
+  padding:26px 5vw;
   background:#282830;
   border-top:1px solid var(--line);
   border-bottom:1px solid var(--line);
@@ -107,29 +141,30 @@ MIT License, Copyright (c) mrhyddenn
   display:flex;
   align-items:center;
   justify-content:space-between;
-  gap:28px 36px;
+  gap:24px 30px;
   flex-wrap:wrap;
 }
 .brand-logo-item{
   display:inline-flex;
   align-items:center;
   justify-content:center;
-  height:42px;
+  height:52px;
   flex:1 1 95px;
-  max-width:140px;
+  max-width:155px;
+  overflow:visible;
 }
 .brand-logo{
   display:block;
-  max-height:36px;
+  max-height:40px;
   max-width:100%;
   width:auto;
   height:auto;
   object-fit:contain;
-  opacity:.52;
+  opacity:.55;
+  transform:scale(var(--logo-scale, 1));
   transition:opacity .28s ease,filter .28s ease,transform .28s ease;
   user-select:none;
 }
-/* White/light logos on transparent or dark backgrounds -> remove bg with screen, turn gray->white */
 .brand-logo--light{
   mix-blend-mode:screen;
   filter:grayscale(1) brightness(.85);
@@ -137,9 +172,8 @@ MIT License, Copyright (c) mrhyddenn
 .brand-logo-item:hover .brand-logo--light{
   opacity:1;
   filter:grayscale(1) brightness(1.3);
-  transform:scale(1.06);
+  transform:scale(calc(var(--logo-scale, 1) * 1.07));
 }
-/* Dark logos on white/transparent backgrounds -> invert to white, remove bg with screen */
 .brand-logo--dark-on-white{
   mix-blend-mode:screen;
   filter:grayscale(1) invert(1) contrast(1.8) brightness(.82);
@@ -147,14 +181,17 @@ MIT License, Copyright (c) mrhyddenn
 .brand-logo-item:hover .brand-logo--dark-on-white{
   opacity:1;
   filter:grayscale(1) invert(1) contrast(2) brightness(1.35);
-  transform:scale(1.06);
+  transform:scale(calc(var(--logo-scale, 1) * 1.07));
 }
-/* Optical size tweaks for specific aspect ratios */
-.brand-logo--tall{max-height:42px}
-.brand-logo--wide{max-height:28px}
-.brand-logo--horizon{max-height:42px;border-radius:50%}
 
-section{padding:110px 5vw;background:var(--bg)}.section-head{display:flex;justify-content:space-between;align-items:end;margin-bottom:45px}.kicker{font-size:10px;letter-spacing:.2em;color:var(--warm);text-transform:uppercase;font-weight:700}.section-head h2{font-size:clamp(36px,6vw,76px);letter-spacing:-.06em;font-weight:500;margin:12px 0 0;color:var(--text)}.section-note{font-size:12px;color:var(--muted);max-width:230px;line-height:1.6}
+section{padding:110px 5vw;background:var(--bg)}.section-head{display:flex;justify-content:space-between;align-items:end;margin-bottom:32px;gap:24px}.kicker{font-size:10px;letter-spacing:.2em;color:var(--warm);text-transform:uppercase;font-weight:700}.section-head h2{font-size:clamp(36px,6vw,76px);letter-spacing:-.04em;font-weight:500;margin:12px 0 0;color:var(--text)}.section-note{font-size:12px;color:var(--muted);max-width:260px;line-height:1.6}
+.work-disclaimer{
+  margin:14px 0 0;
+  font-size:11.5px;
+  line-height:1.65;
+  color:var(--muted);
+  max-width:680px;
+}
 .filters{display:flex;gap:9px;flex-wrap:wrap;margin:0 0 28px}.filter{border:1px solid #595966;background:transparent;color:#d6d6de;border-radius:30px;padding:9px 15px;font-size:10px;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;transition:all .2s ease}.filter.active,.filter:hover{background:var(--accent);color:#ffffff;border-color:var(--accent)}
 .grid{display:grid;grid-template-columns:1.15fr .85fr;gap:18px}.work{position:relative;min-height:340px;background:var(--card);overflow:hidden;border:1px solid var(--line)}.work:nth-child(3n){grid-column:1/-1;min-height:460px}.work img{width:100%;height:100%;min-height:inherit;object-fit:cover;display:block;filter:brightness(.82);transition:transform .7s,filter .7s}.work:hover img{transform:scale(1.035);filter:brightness(1)}.work-info{position:absolute;left:24px;right:24px;bottom:22px;display:flex;justify-content:space-between;align-items:end;padding:12px 16px;background:rgba(47,47,55,.86);backdrop-filter:blur(8px);border:1px solid var(--line)}.work-title{font-size:clamp(20px,3vw,34px);letter-spacing:-.04em;color:#ffffff;font-weight:500}.work-type{font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:var(--warm);font-weight:700}
 
@@ -164,7 +201,7 @@ section{padding:110px 5vw;background:var(--bg)}.section-head{display:flex;justif
 .company-card:hover,.company-card.is-open{border-color:var(--warm);box-shadow:0 0 0 1px rgba(255,255,179,.22),0 14px 30px rgba(0,0,0,.28)}
 .company-toggle{width:100%;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:22px 26px;background:transparent;border:0;color:#ffffff;cursor:pointer;text-align:left}
 .company-toggle-left{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
-.company-name{font-size:clamp(20px,2.8vw,30px);font-weight:500;letter-spacing:-.04em;color:#ffffff}
+.company-name{font-size:clamp(20px,2.8vw,30px);font-weight:500;letter-spacing:-.02em;color:#ffffff}
 .company-pill{font-size:9px;letter-spacing:.16em;text-transform:uppercase;padding:5px 10px;border-radius:999px;background:rgba(255,255,179,.12);border:1px solid var(--warm);color:var(--warm);font-weight:700}
 .company-toggle-right{display:flex;align-items:center;gap:12px;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:700;flex-shrink:0}
 .company-arrow{width:28px;height:28px;border-radius:50%;border:1px solid var(--line);display:inline-flex;align-items:center;justify-content:center;color:var(--warm);transition:transform .3s ease,background .25s ease,color .25s ease}
@@ -227,20 +264,11 @@ section{padding:110px 5vw;background:var(--bg)}.section-head{display:flex;justif
   color: var(--muted) !important;
 }
 
-.social{background:#282830;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}.social-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.social-card{background:var(--bg);border:1px solid var(--line);padding:24px;min-height:190px;display:flex;flex-direction:column;justify-content:space-between;transition:border .2s,transform .2s}.social-card:hover{border-color:var(--accent);transform:translateY(-2px)}.social-card .platform{font-size:10px;letter-spacing:.17em;text-transform:uppercase;color:var(--warm);font-weight:700}.social-card h3{font-size:25px;font-weight:500;letter-spacing:-.04em;margin:25px 0 8px;color:#ffffff}.social-card p{font-size:12px;color:var(--muted);line-height:1.6;margin:0}.social-card a{font-size:10px;text-transform:uppercase;letter-spacing:.14em;margin-top:24px;color:var(--accent);font-weight:700}
-
-.about-top{display:grid;grid-template-columns:1fr 1fr;gap:9vw;align-items:center}
-.about-visual{min-height:540px;border:1px solid var(--line);background:linear-gradient(0deg,rgba(47,47,55,.45),rgba(47,47,55,.08)),url('https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1200&q=85') center/cover}
-.about-copy h2{font-size:clamp(42px,6vw,76px);letter-spacing:-.07em;font-weight:500;line-height:.95;margin:15px 0 30px;color:#ffffff}
-.about-copy p{color:#c9c9d1;font-size:14px;line-height:1.9;max-width:480px}
-.tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:28px}
-.tags span{font-size:9px;text-transform:uppercase;letter-spacing:.1em;border:1px solid var(--accent);background:rgba(66,131,164,.16);padding:9px 12px;color:#ffffff;font-weight:600}
-
 /* Horizontal 1-Line Chronological Experience Track — Rounded cards */
-#experience{border-bottom:1px solid var(--line)}
+#experience{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:#282830}
 .journey{margin-top:0;padding-top:0;border-top:0}
 .journey-head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;margin-bottom:28px;flex-wrap:wrap}
-.journey-head h3{margin:6px 0 0;font-size:clamp(26px,3.6vw,42px);font-weight:500;letter-spacing:-.05em;color:#ffffff}
+.journey-head h3{margin:6px 0 0;font-size:clamp(26px,3.6vw,42px);font-weight:500;letter-spacing:-.03em;color:#ffffff}
 .journey-hint{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
 .h-timeline-wrap{position:relative;overflow-x:auto;padding:24px 8px 28px;scrollbar-width:thin;scrollbar-color:var(--accent) #26262d}
 .h-timeline-wrap::-webkit-scrollbar{height:6px}
@@ -265,7 +293,7 @@ section{padding:110px 5vw;background:var(--bg)}.section-head{display:flex;justif
 .cat-icon--marketing{color:#7cc2e6;border-color:rgba(66,131,164,.55);background:rgba(66,131,164,.18)}
 .cat-icon--creative{color:#ffffff;border-color:#686875;background:#3e3e49}
 .cat-icon--dining{color:var(--warm);border-color:#6b6b54;background:rgba(255,255,179,.06)}
-.h-role{font-size:13px;font-weight:600;letter-spacing:-.02em;color:#ffffff;line-height:1.35}
+.h-role{font-size:12.5px;font-weight:600;letter-spacing:-.01em;color:#ffffff;line-height:1.35}
 .h-org{font-size:11px;color:var(--muted);margin-top:4px;line-height:1.35}
 .h-badge{display:inline-block;font-size:8.5px;letter-spacing:.14em;text-transform:uppercase;padding:2px 7px;border:1px solid var(--warm);border-radius:999px;color:#2f2f37;background:var(--warm);font-weight:700}
 
@@ -278,9 +306,184 @@ section{padding:110px 5vw;background:var(--bg)}.section-head{display:flex;justif
 .live-pill{display:inline-flex;align-items:center;gap:7px;font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:#2f2f37;font-weight:700;white-space:nowrap;background:var(--warm);border-radius:999px;padding:6px 10px}
 .live-pill::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--accent)}
 
-.contact{padding-bottom:55px}.contact h2{font-size:clamp(50px,10vw,130px);letter-spacing:-.08em;line-height:.88;font-weight:500;margin:22px 0 45px;color:#ffffff}.contact-row{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);padding-top:24px}.email{font-size:clamp(17px,2.5vw,28px);color:var(--warm);font-weight:500}.footer{padding:22px 5vw;border-top:1px solid var(--line);background:#282830;display:flex;justify-content:space-between;color:var(--muted);font-size:9px;letter-spacing:.12em;text-transform:uppercase}
+/* Equipment / Gear Section */
+#gear{background:var(--bg)}
+.gear-grid{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:18px;
+}
+.gear-card{
+  position:relative;
+  aspect-ratio:1/1;
+  background:#ffffff;
+  border:1px solid var(--line);
+  border-radius:20px;
+  overflow:hidden;
+  cursor:pointer;
+  transition:border-color .3s ease,transform .3s ease,box-shadow .3s ease;
+}
+.gear-card:hover{
+  border-color:var(--warm);
+  transform:translateY(-4px);
+  box-shadow:0 16px 34px rgba(0,0,0,.35);
+}
+.gear-img{
+  width:100%;
+  height:100%;
+  object-fit:contain;
+  padding:24px;
+  display:block;
+  transition:transform .45s ease,filter .38s ease;
+}
+.gear-card:hover .gear-img{
+  transform:scale(1.08);
+  filter:blur(6px) brightness(.45);
+}
+.gear-overlay{
+  position:absolute;
+  inset:0;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  padding:24px;
+  background:rgba(20,20,25,.68);
+  backdrop-filter:blur(6px);
+  opacity:0;
+  transform:translateY(14px);
+  transition:opacity .35s ease,transform .35s ease;
+}
+.gear-card:hover .gear-overlay,
+.gear-card:focus-within .gear-overlay{
+  opacity:1;
+  transform:translateY(0);
+}
+.gear-category{
+  font-size:10px;
+  letter-spacing:.18em;
+  text-transform:uppercase;
+  color:var(--warm);
+  font-weight:700;
+  margin-bottom:10px;
+}
+.gear-name{
+  font-size:17px;
+  line-height:1.3;
+  color:#ffffff;
+  font-weight:500;
+  margin:0 0 8px;
+}
+.gear-desc{
+  font-size:12px;
+  line-height:1.5;
+  color:#d6d6de;
+  margin:0;
+}
+
+/* Refined Contact Section */
+.contact{padding-bottom:75px;border-top:1px solid var(--line)}
+.contact h2{
+  font-size:clamp(34px,5.2vw,68px);
+  letter-spacing:-.03em;
+  line-height:1.08;
+  font-weight:500;
+  margin:18px 0 42px;
+  max-width:980px;
+  color:#ffffff;
+}
+.contact-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:16px;
+  margin-bottom:24px;
+}
+.contact-card{
+  display:flex;
+  align-items:center;
+  gap:16px;
+  padding:22px 24px;
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:16px;
+  transition:border-color .25s ease,transform .25s ease,box-shadow .25s ease;
+}
+a.contact-card:hover{
+  border-color:var(--warm);
+  transform:translateY(-3px);
+  box-shadow:0 12px 26px rgba(0,0,0,.3);
+}
+.contact-icon{
+  width:46px;
+  height:46px;
+  border-radius:12px;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  flex-shrink:0;
+  background:rgba(255,255,179,.08);
+  border:1px solid rgba(255,255,179,.3);
+  color:var(--warm);
+}
+.contact-icon svg{width:20px;height:20px;display:block}
+.contact-card-label{
+  font-size:10px;
+  letter-spacing:.16em;
+  text-transform:uppercase;
+  color:var(--muted);
+  margin-bottom:5px;
+}
+.contact-card-value{
+  font-size:15px;
+  color:#ffffff;
+  font-weight:500;
+  word-break:break-word;
+}
+.contact-socials{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  flex-wrap:wrap;
+  padding-top:24px;
+  border-top:1px solid var(--line);
+}
+.social-pill{
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+  padding:12px 20px;
+  border-radius:999px;
+  border:1px solid var(--line);
+  background:var(--card);
+  color:#ffffff;
+  font-size:11px;
+  letter-spacing:.1em;
+  text-transform:uppercase;
+  transition:all .22s ease;
+}
+.social-pill svg{width:17px;height:17px;display:block;flex-shrink:0}
+.social-pill:hover{
+  border-color:var(--warm);
+  background:var(--warm);
+  color:#2f2f37;
+  transform:translateY(-2px);
+}
+.social-pill--wa:hover{
+  border-color:#25D366;
+  background:#25D366;
+  color:#111b21;
+}
+
+.footer{padding:22px 5vw;border-top:1px solid var(--line);background:#282830;display:flex;justify-content:space-between;color:var(--muted);font-size:10px;letter-spacing:.1em;text-transform:uppercase}
 
 /* Mobile Responsive Improvements */
+@media(max-width:1024px){
+  .gear-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:900px){
+  .contact-grid{grid-template-columns:1fr}
+}
 @media(max-width:700px){
   .nav{height:64px;padding:0 16px}
   .brand{font-size:13px;letter-spacing:.06em}
@@ -294,68 +497,20 @@ section{padding:110px 5vw;background:var(--bg)}.section-head{display:flex;justif
   .hero{min-height:82vh;padding:120px 18px 48px}
   .hero-video{display:none}
   .eyebrow{font-size:9px;letter-spacing:.16em;margin-bottom:18px}
-  .hero h1{font-size:clamp(46px,13vw,68px);line-height:.92}
+  .hero h1{font-size:clamp(46px,13vw,68px);line-height:.95}
   .hero-bottom{display:block;margin-top:28px}
   .hero-bottom p{font-size:13.5px;line-height:1.65}
   .gb-scrolldown-btn{margin-top:24px}
   .gb-scrolldown{margin-left:0}
 
- /* Brands / Clients logo strip */
-.brands-strip{
-  padding:26px 5vw;
-  background:#282830;
-  border-top:1px solid var(--line);
-  border-bottom:1px solid var(--line);
-}
-.brands-inner{
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:24px 30px;
-  flex-wrap:wrap;
-}
-.brand-logo-item{
-  display:inline-flex;
-  align-items:center;
-  justify-content:center;
-  height:52px;
-  flex:1 1 95px;
-  max-width:155px;
-  overflow:visible;
-}
-.brand-logo{
-  display:block;
-  max-height:40px;
-  max-width:100%;
-  width:auto;
-  height:auto;
-  object-fit:contain;
-  opacity:.55;
-  transform:scale(var(--logo-scale, 1));
-  transition:opacity .28s ease,filter .28s ease,transform .28s ease;
-  user-select:none;
-}
-.brand-logo--light{
-  mix-blend-mode:screen;
-  filter:grayscale(1) brightness(.85);
-}
-.brand-logo-item:hover .brand-logo--light{
-  opacity:1;
-  filter:grayscale(1) brightness(1.3);
-  transform:scale(calc(var(--logo-scale, 1) * 1.07));
-}
-.brand-logo--dark-on-white{
-  mix-blend-mode:screen;
-  filter:grayscale(1) invert(1) contrast(1.8) brightness(.82);
-}
-.brand-logo-item:hover .brand-logo--dark-on-white{
-  opacity:1;
-  filter:grayscale(1) invert(1) contrast(2) brightness(1.35);
-  transform:scale(calc(var(--logo-scale, 1) * 1.07));
-}
+  .brands-strip{padding:22px 18px}
+  .brands-inner{gap:20px 24px;justify-content:center}
+  .brand-logo-item{flex:0 0 calc(25% - 18px);max-width:96px;height:34px}
+  .brand-logo{max-height:28px}
 
   .section-head{display:block;margin-bottom:28px}
   .section-note{margin-top:12px;max-width:100%}
+  .work-disclaimer{font-size:11px}
   .filters{gap:7px;margin-bottom:20px}
   .filter{padding:8px 12px;font-size:9.5px}
 
@@ -368,9 +523,6 @@ section{padding:110px 5vw;background:var(--bg)}.section-head{display:flex;justif
   .company-cta{display:none}
   .company-panel{padding:0 10px 14px;max-height:360px}
   .company-overlay-btn{padding:12px 22px;font-size:11px}
-
-  .social-grid{grid-template-columns:1fr}
-  .social-card{min-height:150px;padding:20px}
 
   /* Vertical timeline layout on mobile */
   .journey-hint{display:none}
@@ -420,10 +572,12 @@ section{padding:110px 5vw;background:var(--bg)}.section-head{display:flex;justif
 
   .current-strip{grid-template-columns:1fr;margin-top:20px}
   .current-box{padding:14px 16px}
-  .about-top{grid-template-columns:1fr;gap:32px}
-  .about-visual{min-height:280px}
-  .contact-row{display:block}
-  .email{display:block;margin-bottom:20px;word-break:break-all}
+  .gear-grid{grid-template-columns:1fr 1fr;gap:12px}
+  .gear-img{padding:16px}
+  .gear-name{font-size:14px}
+  .gear-desc{font-size:11px}
+  .contact-card{padding:18px 18px}
+  .social-pill{flex:1 1 calc(50% - 6px);justify-content:center}
   .footer{gap:12px;flex-wrap:wrap;padding:20px 18px}
 }
 @media(prefers-reduced-motion:reduce){.hero-video{display:none}}
@@ -455,7 +609,7 @@ section{padding:110px 5vw;background:var(--bg)}.section-head{display:flex;justif
   <a class="brand" href="#">GIGI'S PORTFOLIO</a>
   <nav class="navlinks">
     <a href="#work" data-i18n="navWork">Selected work</a>
-    <a href="#about" data-i18n="navAbout">About</a>
+    <a href="#gear" data-i18n="navGear">Gear</a>
     <a href="#contact" data-i18n="navContact">Contact ↗</a>
     <div class="lang-toggle-cont" title="Switch language: KA / EN">
       <span class="lang-code" id="langCodeKa">KA</span>
@@ -507,8 +661,7 @@ section{padding:110px 5vw;background:var(--bg)}.section-head{display:flex;justif
   </div>
 </section>
 
-
- <div class="brands-strip" aria-label="Brands I have worked with">
+<div class="brands-strip" aria-label="Brands I have worked with">
   <div class="brands-inner">
     <div class="brand-logo-item" title="Le Méridien Batumi">
       <img class="brand-logo brand-logo--light" style="--logo-scale:0.95" src="./photos/lemeridien.png" alt="Le Méridien Batumi">
@@ -537,14 +690,18 @@ section{padding:110px 5vw;background:var(--bg)}.section-head{display:flex;justif
     <div class="brand-logo-item" title="SystemAir">
       <img class="brand-logo brand-logo--dark-on-white" style="--logo-scale:0.95" src="./photos/SystemAir.png" alt="SystemAir">
     </div>
-    <div class="brand-logo-item" title="Sama">
-       <img class="brand-logo brand-logo--light" style="--logo-scale:1.7" src="./photos/Sama.png" alt="Sama">
-    </div>
   </div>
 </div>
 
 <section id="work">
-<div class="section-head"><div><div class="kicker" data-i18n="workKicker">01 / Portfolio</div><h2><span data-i18n="workTitle">Selected work</span><span style="color:var(--warm)">.</span></h2></div><p class="section-note" data-i18n="workNote">A selection of visual projects, moments and stories. More work coming soon.</p></div>
+<div class="section-head">
+  <div>
+    <div class="kicker" data-i18n="workKicker">01 / Portfolio</div>
+    <h2><span data-i18n="workTitle">Selected work</span><span style="color:var(--warm)">.</span></h2>
+    <p class="work-disclaimer" data-i18n="workDisclaimer">! All video and photo material from various social platforms is shot by me, and I have full rights to display and share it on this website.</p>
+  </div>
+  <p class="section-note" data-i18n="workNote">A selection of visual projects, moments and stories. More work coming soon.</p>
+</div>
 <div class="filters"><button class="filter active" data-filter="all" data-i18n="filterAll">All work</button><button class="filter" data-filter="photo" data-i18n="filterPhoto">Photography</button><button class="filter" data-filter="film" data-i18n="filterFilm">Film & video</button><button class="filter" data-filter="construction" data-i18n="filterConstruction">Construction</button><button class="filter" data-filter="hotel" data-i18n="filterHotel">Hotels</button><button class="filter" data-filter="restaurant" data-i18n="filterRestaurant">Restaurants</button></div>
 <div class="grid" id="workGrid">
   <div class="work company-card" data-kind="film" id="featured-works">
@@ -623,14 +780,7 @@ section{padding:110px 5vw;background:var(--bg)}.section-head{display:flex;justif
   </div>
 </div>
 </section>
-<section class="social">
-<div class="section-head"><div><div class="kicker" data-i18n="socialKicker">02 / Elsewhere</div><h2><span data-i18n="socialTitle">Find me online</span><span style="color:var(--warm)">.</span></h2></div><p class="section-note" data-i18n="socialNote">Follow the process, discover new work and watch projects in motion.</p></div>
-<div class="social-grid">
-<div class="social-card"><div><div class="platform">Instagram</div><h3 data-i18n="igTitle">Visual diary.</h3><p data-i18n="igDesc">Photography, Reels and behind-the-scenes moments.</p></div><a href="https://instagram.com/" target="_blank" data-i18n="igLink">Visit Instagram ↗</a></div>
-<div class="social-card"><div><div class="platform">YouTube</div><h3 data-i18n="ytTitle">Stories in motion.</h3><p data-i18n="ytDesc">Video projects, films and selected moving images.</p></div><a href="https://youtube.com/" target="_blank" data-i18n="ytLink">Visit YouTube ↗</a></div>
-<div class="social-card"><div><div class="platform">LinkedIn</div><h3 data-i18n="liTitle">Let's connect.</h3><p data-i18n="liDesc">Professional background, collaborations and opportunities.</p></div><a href="https://linkedin.com/" target="_blank" data-i18n="liLink">Visit LinkedIn ↗</a></div>
-</div>
-</section>
+
 <section id="experience">
   <div class="journey">
     <div class="journey-head">
@@ -779,25 +929,110 @@ section{padding:110px 5vw;background:var(--bg)}.section-head{display:flex;justif
     </div>
   </div>
 </section>
-<section id="about">
-  <div class="about-top">
-    <div class="about-visual" role="img" aria-label="Landscape photograph"></div>
-    <div class="about-copy">
-      <div class="kicker" data-i18n="aboutKicker">03 / About</div>
-      <h2 data-i18n="aboutTitle">Seeing the story<br>in every frame.</h2>
-      <p data-i18n="aboutP1">I'm Gigi Beridze, a photographer and videographer focused on creating thoughtful visual content. I work across commercial projects, portraits, places and stories — bringing together composition, light and movement.</p>
-      <p data-i18n="aboutP2">Based in Batumi, Georgia. Open to creative collaborations and new projects.</p>
-      <div class="tags"><span data-i18n="tagPhoto">Photography</span><span data-i18n="tagVideo">Videography</span><span data-i18n="tagEdit">Editing</span><span data-i18n="tagStory">Visual storytelling</span></div>
+
+<section id="gear">
+  <div class="section-head">
+    <div>
+      <div class="kicker" data-i18n="gearKicker">02 / Equipment</div>
+      <h2><span data-i18n="gearTitle">My gear</span><span style="color:var(--warm)">.</span></h2>
+    </div>
+    <p class="section-note" data-i18n="gearNote">Hover over each item to see the equipment I use on shoots.</p>
+  </div>
+
+  <div class="gear-grid">
+    <div class="gear-card" tabindex="0">
+      <img class="gear-img" src="./technics/camera.jpeg" alt="Sony a7 IV with Sony GM 24-105mm F4 Lens">
+      <div class="gear-overlay">
+        <div class="gear-category" data-i18n="gearCamCat">Camera</div>
+        <h3 class="gear-name">Sony a7 IV</h3>
+        <p class="gear-desc">Sony GM 24-105mm F4 Lens</p>
+      </div>
+    </div>
+
+    <div class="gear-card" tabindex="0">
+      <img class="gear-img" src="./technics/drone.jpg" alt="DJI Mavic 3 Pro Combo">
+      <div class="gear-overlay">
+        <div class="gear-category" data-i18n="gearDroneCat">Drone</div>
+        <h3 class="gear-name">DJI Mavic 3 Pro</h3>
+        <p class="gear-desc">Combo</p>
+      </div>
+    </div>
+
+    <div class="gear-card" tabindex="0">
+      <img class="gear-img" src="./technics/mic.png" alt="DJI Mic 2 Pro">
+      <div class="gear-overlay">
+        <div class="gear-category" data-i18n="gearMicCat">Microphone</div>
+        <h3 class="gear-name">DJI Mic 2 Pro</h3>
+        <p class="gear-desc" data-i18n="gearMicDesc">Wireless Audio System</p>
+      </div>
+    </div>
+
+    <div class="gear-card" tabindex="0">
+      <img class="gear-img" src="./technics/stabilizator.png" alt="DJI RS (Ronin) 3 Pro">
+      <div class="gear-overlay">
+        <div class="gear-category" data-i18n="gearStabCat">Stabilizer</div>
+        <h3 class="gear-name">DJI RS (Ronin) 3 Pro</h3>
+        <p class="gear-desc" data-i18n="gearStabDesc">3-Axis Gimbal Stabilizer</p>
+      </div>
     </div>
   </div>
 </section>
+
 <section class="contact" id="contact">
-  <div class="kicker" data-i18n="contactKicker">04 / Contact</div>
-  <h2><span data-i18n="contactTitle">Have a story<br>to tell</span><span style="color:var(--warm)">?</span></h2>
-  <div class="contact-row"><a class="email" href="mailto:hello@gigiberidze.com">hello@gigiberidze.com ↗</a><div class="navlinks"><a href="https://instagram.com/" target="_blank">Instagram</a><a href="https://linkedin.com/" target="_blank">LinkedIn</a></div></div>
+  <div class="kicker" data-i18n="contactKicker">03 / Contact</div>
+  <h2 data-i18n="contactTitle">If you think your company needs me, then get in touch.</h2>
+
+  <div class="contact-grid">
+    <a class="contact-card" href="mailto:gigiberidze@outlook.com">
+      <span class="contact-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+      </span>
+      <div>
+        <div class="contact-card-label" data-i18n="labelEmail">Email</div>
+        <div class="contact-card-value">gigiberidze@outlook.com</div>
+      </div>
+    </a>
+
+    <a class="contact-card" href="tel:+995514002920">
+      <span class="contact-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+      </span>
+      <div>
+        <div class="contact-card-label" data-i18n="labelPhone">Phone</div>
+        <div class="contact-card-value">+995 514 00 29 20</div>
+      </div>
+    </a>
+
+    <div class="contact-card">
+      <span class="contact-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+      </span>
+      <div>
+        <div class="contact-card-label" data-i18n="labelAddress">Location</div>
+        <div class="contact-card-value" data-i18n="addressValue">Batumi, Adjara</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="contact-socials">
+    <a class="social-pill" href="https://www.linkedin.com/in/gigiberidze/" target="_blank" rel="noopener noreferrer">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+      <span>LinkedIn</span>
+    </a>
+
+    <a class="social-pill" href="https://www.instagram.com/_gigi_beridze_" target="_blank" rel="noopener noreferrer">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
+      <span>Instagram</span>
+    </a>
+
+    <a class="social-pill social-pill--wa" href="https://wa.me/995514002920?s=p" target="_blank" rel="noopener noreferrer">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2m.01 1.67c2.2 0 4.26.86 5.82 2.42a8.225 8.225 0 0 1 2.41 5.83c0 4.54-3.7 8.23-8.24 8.23-1.48 0-2.93-.39-4.19-1.15l-.3-.17-3.12.82.83-3.04-.2-.32a8.188 8.188 0 0 1-1.26-4.38c.01-4.54 3.7-8.24 8.25-8.24M8.53 7.33c-.16 0-.42.06-.64.3-.22.24-.84.82-.84 2 0 1.18.86 2.32.98 2.48.12.16 1.66 2.66 4.1 3.62.58.23 1.03.37 1.38.48.58.18 1.11.16 1.53.1.47-.07 1.44-.59 1.64-1.16.2-.57.2-1.06.14-1.16-.06-.1-.22-.16-.46-.28-.24-.12-1.44-.71-1.66-.79-.22-.08-.38-.12-.54.12-.16.24-.62.79-.76.95-.14.16-.28.18-.52.06-.24-.12-1.02-.38-1.94-1.2-.72-.64-1.2-1.43-1.34-1.67-.14-.24-.01-.37.1-.49.11-.11.24-.28.36-.42.12-.14.16-.24.24-.4.08-.16.04-.3-.02-.42-.06-.12-.54-1.3-.74-1.78-.19-.47-.39-.4-.54-.41h-.46Z"/></svg>
+      <span>WhatsApp</span>
+    </a>
+  </div>
 </section>
 </main>
-<footer class="footer"><span>© 2026 Gigi Beridze</span><span data-i18n="footerTag">Designed to tell stories.</span><a href="#" data-i18n="backTop">Back to top ↑</a></footer>
+<footer class="footer"><span>© 2026 Gigi Beridze</span><span data-i18n="footerTag">All rights reserved.</span><a href="#" data-i18n="backTop">Back to top ↑</a></footer>
 <script>
 const heroVideo=document.getElementById('heroVideo');
 if(heroVideo&&navigator.connection&&navigator.connection.saveData){heroVideo.remove()}
@@ -806,8 +1041,8 @@ const hideLoader=()=>{const l=document.getElementById('pageLoader');if(l)l.class
 window.addEventListener('load',()=>setTimeout(hideLoader,250));
 setTimeout(hideLoader,4000);
 const translations={
-  en:{navWork:'Selected work',navAbout:'About',navContact:'Contact ↗',eyebrow:'Photographer · Videographer · Visual storyteller',heroTitle:'Frames<br>with feeling.',heroDesc:'Creating visual stories through photography, motion and a cinematic point of view. Based in Batumi, available worldwide.',scrollBtn:'Scroll ↓',workKicker:'01 / Portfolio',workTitle:'Selected work',workNote:'A selection of visual projects, moments and stories. More work coming soon.',filterAll:'All work',filterPhoto:'Photography',filterFilm:'Film & video',filterConstruction:'Construction',filterHotel:'Hotels',filterRestaurant:'Restaurants',featuredWorksTitle:'Featured works',typeFeatured:'Selected',leMeridienTitle:'Le Méridien Batumi',likeHouseTitle:'Like House',viewVideos:'View videos',hideVideos:'Hide videos',typeRestaurant:'Restaurants ↗',typeConstruction:'Construction ↗',typeHotel:'Hotels ↗',socialKicker:'02 / Elsewhere',socialTitle:'Find me online',socialNote:'Follow the process, discover new work and watch projects in motion.',igTitle:'Visual diary.',igDesc:'Photography, Reels and behind-the-scenes moments.',igLink:'Visit Instagram ↗',ytTitle:'Stories in motion.',ytDesc:'Video projects, films and selected moving images.',ytLink:'Visit YouTube ↗',liTitle:"Let's connect.",liDesc:'Professional background, collaborations and opportunities.',liLink:'Visit LinkedIn ↗',aboutKicker:'03 / About',aboutTitle:'Seeing the story<br>in every frame.',aboutP1:"I'm Gigi Beridze, a photographer and videographer focused on creating thoughtful visual content. I work across commercial projects, portraits, places and stories — bringing together composition, light and movement.",aboutP2:'Based in Batumi, Georgia. Open to creative collaborations and new projects.',tagPhoto:'Photography',tagVideo:'Videography',tagEdit:'Editing',tagStory:'Visual storytelling',journeyKicker:'Career Trajectory',journeyTitle:'Work experience',journeyHint:'Scroll horizontally →',currentBadge:'Current',curLabel1:'Current Role · Since May 2025',curLabel2:'Current Role · Since Dec 2025',d1:'2021–2022',r1:'Administrator',d2:'2022–2023',r2:'Reception Administrator',d3:'2023',r3:'Senior Reception Admin',d4:'2023–2024',r4:'Assistant Manager / Reception',d5:'2024',r5:'Marketing Coordinator (Intern)',d6:'2024–2025',r6:'Advertiser',d7:'2024–2025',r7:'Marketing Manager',d8:'2024–2025',r8:'Marketing / Content Creator',d9:'2025–2026',r9:'Content Creator',d10:'2026',r10:'Photo / Videographer',d11:'May 2025 – Now',r11:'Photo / Videographer',d12:'Dec 2025 – Now',r12:'Videographer',contactKicker:'04 / Contact',contactTitle:'Have a story<br>to tell',footerTag:'Designed to tell stories.',backTop:'Back to top ↑'},
-  ka:{navWork:'რჩეული ნამუშევრები',navAbout:'შესახებ',navContact:'კონტაქტი ↗',eyebrow:'ფოტოგრაფი · ვიდეოგრაფი · ვიზუალური მთხრობელი',heroTitle:'კადრები<br>ემოციით.',heroDesc:'ვქმნი ვიზუალურ ისტორიებს ფოტოგრაფიის, მოძრაობისა და კინემატოგრაფიული ხედვის გზით. ბათუმიდან, ხელმისაწვდომი მსოფლიოში.',scrollBtn:'ჩასქროლე ↓',workKicker:'01 / პორტფოლიო',workTitle:'რჩეული ნამუშევრები',workNote:'ვიზუალური პროექტების, მომენტებისა და ისტორიების შერჩევა. მალე დაემატება.',filterAll:'ყველა',filterPhoto:'ფოტოგრაფია',filterFilm:'ვიდეო',filterConstruction:'მშენებლობა',filterHotel:'სასტუმროები',filterRestaurant:'რესტორნები',featuredWorksTitle:'რჩეული ნამუშევრები',typeFeatured:'რჩეული',leMeridienTitle:'Le Méridien Batumi',likeHouseTitle:'Like House',viewVideos:'ვიდეოების ნახვა',hideVideos:'დამალვა',typeRestaurant:'რესტორნები ↗',typeConstruction:'მშენებლობა ↗',typeHotel:'სასტუმროები ↗',socialKicker:'02 / სოც. ქსელები',socialTitle:'მიპოვე ონლაინ',socialNote:'გამოყევი პროცესს, აღმოაჩინე ახალი ნამუშევრები და ნახე მოძრაობაში.',igTitle:'ვიზუალური დღიური.',igDesc:'ფოტოგრაფია, Reels და კულისებს მიღმა მომენტები.',igLink:'Instagram-ზე გადასვლა ↗',ytTitle:'ისტორიები მოძრაობაში.',ytDesc:'ვიდეოპროექტები, ფილმები და შერჩეული კადრები.',ytLink:'YouTube-ზე გადასვლა ↗',liTitle:'დავუკავშირდეთ.',liDesc:'პროფესიული გამოცდილება, კოლაბორაციები და შესაძლებლობები.',liLink:'LinkedIn-ზე გადასვლა ↗',aboutKicker:'03 / შესახებ',aboutTitle:'ისტორიის დანახვა<br>ყველა კადრში.',aboutP1:'მე ვარ გიგი ბერიძე — ფოტოგრაფი და ვიდეოგრაფი, რომელიც შინაარსიანი ვიზუალური კონტენტის შექმნაზეა ორიენტირებული. ვმუშაობ კომერციულ პროექტებზე, პორტრეტებსა და სივრცეებზე.',aboutP2:'ბათუმი, საქართველო. ღია ვარ შემოქმედებითი კოლაბორაციებისა და ახალი პროექტებისთვის.',tagPhoto:'ფოტოგრაფია',tagVideo:'ვიდეოგრაფია',tagEdit:'მონტაჟი',tagStory:'ვიზუალური თხრობა',journeyKicker:'გამოცდილების ხაზი',journeyTitle:'სამსახურეობრივი გამოცდილება',journeyHint:'გადასქროლე ჰორიზონტალურად →',currentBadge:'აქტიური',curLabel1:'აქტიური · 2025 მაისიდან',curLabel2:'აქტიური · 2025 დეკემბრიდან',d1:'2021–2022',r1:'ადმინისტრატორი',d2:'2022–2023',r2:'ადმინისტრატორი / რესეფშენი',d3:'2023',r3:'უფროსი ადმინისტრატორი',d4:'2023–2024',r4:'ასისტენტ მენეჯერი / რესეფშენი',d5:'2024',r5:'მარკეტინგის კოორდინატორი (სტაჟირება)',d6:'2024–2025',r6:'Advertiser',d7:'2024–2025',r7:'მარკეტინგის მენეჯერი',d8:'2024–2025',r8:'მარკეტინგი / კონტენტ კრეატორი',d9:'2025–2026',r9:'კონტენტ კრეატორი',d10:'2026',r10:'ფოტო / ვიდეოგრაფი',d11:'2025 მაისი – დღემდე',r11:'ფოტო / ვიდეოგრაფი',d12:'2025 დეკემბერი – დღემდე',r12:'ვიდეოგრაფი',contactKicker:'04 / კონტაქტი',contactTitle:'გაქვს ისტორია<br>მოსაყოლი',footerTag:'შექმნილია ისტორიებისთვის.',backTop:'ზემოთ ასვლა ↑'}
+  en:{navWork:'Selected work',navGear:'Gear',navContact:'Contact ↗',eyebrow:'Photographer · Videographer · Visual storyteller',heroTitle:'Frames<br>with feeling.',heroDesc:'Creating visual stories through photography, motion and a cinematic point of view. Based in Batumi, available worldwide.',scrollBtn:'Scroll ↓',workKicker:'01 / Portfolio',workTitle:'Selected work',workDisclaimer:'! All video and photo material from various social platforms is shot by me, and I have full rights to display and share it on this website.',workNote:'A selection of visual projects, moments and stories. More work coming soon.',filterAll:'All work',filterPhoto:'Photography',filterFilm:'Film & video',filterConstruction:'Construction',filterHotel:'Hotels',filterRestaurant:'Restaurants',featuredWorksTitle:'Featured works',typeFeatured:'Selected',leMeridienTitle:'Le Méridien Batumi',likeHouseTitle:'Like House',viewVideos:'View videos',hideVideos:'Hide videos',typeRestaurant:'Restaurants ↗',typeConstruction:'Construction ↗',typeHotel:'Hotels ↗',journeyKicker:'Career Trajectory',journeyTitle:'Work experience',journeyHint:'Scroll horizontally →',currentBadge:'Current',curLabel1:'Current Role · Since May 2025',curLabel2:'Current Role · Since Dec 2025',d1:'2021–2022',r1:'Administrator',d2:'2022–2023',r2:'Reception Administrator',d3:'2023',r3:'Senior Reception Admin',d4:'2023–2024',r4:'Assistant Manager / Reception',d5:'2024',r5:'Marketing Coordinator (Intern)',d6:'2024–2025',r6:'Advertiser',d7:'2024–2025',r7:'Marketing Manager',d8:'2024–2025',r8:'Marketing / Content Creator',d9:'2025–2026',r9:'Content Creator',d10:'2026',r10:'Photo / Videographer',d11:'May 2025 – Now',r11:'Photo / Videographer',d12:'Dec 2025 – Now',r12:'Videographer',gearKicker:'02 / Equipment',gearTitle:'My gear',gearNote:'Hover over each item to see the equipment I use on shoots.',gearCamCat:'Camera',gearDroneCat:'Drone',gearMicCat:'Microphone',gearMicDesc:'Wireless Audio System',gearStabCat:'Stabilizer',gearStabDesc:'3-Axis Gimbal Stabilizer',contactKicker:'03 / Contact',contactTitle:'If you think your company needs me, then get in touch.',labelEmail:'Email',labelPhone:'Phone',labelAddress:'Location',addressValue:'Batumi, Adjara',footerTag:'All rights reserved.',backTop:'Back to top ↑'},
+  ka:{navWork:'რჩეული ნამუშევრები',navGear:'ტექნიკა',navContact:'კონტაქტი ↗',eyebrow:'ფოტოგრაფი · ვიდეოგრაფი · ვიზუალური მთხრობელი',heroTitle:'კადრები<br>ემოციით.',heroDesc:'ვქმნი ვიზუალურ ისტორიებს ფოტოგრაფიის, მოძრაობისა და კინემატოგრაფიული ხედვის გზით. ბათუმიდან, ხელმისაწვდომი მსოფლიოში.',scrollBtn:'ჩასქროლე ↓',workKicker:'01 / პორტფოლიო',workTitle:'რჩეული ნამუშევრები',workDisclaimer:'! ყველა ვიდეო თუ ფოტო მასალა, სხვა და სხვა სოციალური პლატფორმებიდან, არის ჩემი გადაღებული და მაქვს სრული უფლება, საიტზე განთავსების და თქვენზე გაზიარების.',workNote:'ვიზუალური პროექტების, მომენტებისა და ისტორიების შერჩევა. მალე დაემატება.',filterAll:'ყველა',filterPhoto:'ფოტოგრაფია',filterFilm:'ვიდეო',filterConstruction:'მშენებლობა',filterHotel:'სასტუმროები',filterRestaurant:'რესტორნები',featuredWorksTitle:'რჩეული ნამუშევრები',typeFeatured:'რჩეული',leMeridienTitle:'Le Méridien Batumi',likeHouseTitle:'Like House',viewVideos:'ვიდეოების ნახვა',hideVideos:'დამალვა',typeRestaurant:'რესტორნები ↗',typeConstruction:'მშენებლობა ↗',typeHotel:'სასტუმროები ↗',journeyKicker:'გამოცდილების ხაზი',journeyTitle:'სამსახურეობრივი გამოცდილება',journeyHint:'გადასქროლე ჰორიზონტალურად →',currentBadge:'აქტიური',curLabel1:'აქტიური · 2025 მაისიდან',curLabel2:'აქტიური · 2025 დეკემბრიდან',d1:'2021–2022',r1:'ადმინისტრატორი',d2:'2022–2023',r2:'ადმინისტრატორი / რესეფშენი',d3:'2023',r3:'უფროსი ადმინისტრატორი',d4:'2023–2024',r4:'ასისტენტ მენეჯერი / რესეფშენი',d5:'2024',r5:'მარკეტინგის კოორდინატორი (სტაჟირება)',d6:'2024–2025',r6:'Advertiser',d7:'2024–2025',r7:'მარკეტინგის მენეჯერი',d8:'2024–2025',r8:'მარკეტინგი / კონტენტ კრეატორი',d9:'2025–2026',r9:'კონტენტ კრეატორი',d10:'2026',r10:'ფოტო / ვიდეოგრაფი',d11:'2025 მაისი – დღემდე',r11:'ფოტო / ვიდეოგრაფი',d12:'2025 დეკემბერი – დღემდე',r12:'ვიდეოგრაფი',gearKicker:'02 / ტექნიკა',gearTitle:'ჩემი ტექნიკა',gearNote:'მიიტანე მაუსი ფოტოებზე, რომ ნახო ტექნიკა, რომლითაც ვმუშაობ.',gearCamCat:'კამერა',gearDroneCat:'დრონი',gearMicCat:'მიკროფონი',gearMicDesc:'უსადენო აუდიო სისტემა',gearStabCat:'სტაბილიზატორი',gearStabDesc:'3-ღერძიანი სტაბილიზატორი',contactKicker:'03 / კონტაქტი',contactTitle:'თუ ფიქრობ, რომ შენს კომპანიას ვჭირდები, მაშინ დამიკავშირდი.',labelEmail:'ელ-ფოსტა',labelPhone:'ტელეფონი',labelAddress:'მისამართი',addressValue:'ბათუმი, აჭარა',footerTag:'დაცულია ყველა საავტორო უფლება.',backTop:'ზემოთ ასვლა ↑'}
 };
 const langToggle=document.getElementById('langToggle');
 const langCodeKa=document.getElementById('langCodeKa');
